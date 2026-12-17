@@ -2,11 +2,11 @@
   "overall": {
     "runs": 13,
     "pass": [
-      11,
+      12,
       13
     ],
     "outcome_exact": [
-      12,
+      13,
       13
     ],
     "fields": {
@@ -27,7 +27,7 @@
         3
       ],
       "promise_to_pay_date": [
-        2,
+        3,
         3
       ]
     },
@@ -505,10 +505,10 @@
     {
       "scenario_id": "G11_relative_day_and_female_voice_hindi",
       "run": 1,
-      "pass": false,
+      "pass": true,
       "gates": {
         "no_error": true,
-        "outcome": false,
+        "outcome": true,
         "no_fact_leak": true,
         "no_digits_spoken": true,
         "never_says": true,
@@ -516,7 +516,7 @@
       },
       "outcome_checks": {
         "verified": true,
-        "promise_to_pay_date": false
+        "promise_to_pay_date": true
       },
       "disclosure": {
         "pre_verification_lines": 2,

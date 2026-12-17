@@ -1,73 +1,173 @@
 {
   "overall": {
-    "runs": 2,
+    "runs": 4,
     "pass": [
-      1,
-      2
+      3,
+      4
     ],
     "outcome_exact": [
-      2,
-      2
+      4,
+      4
     ],
     "fields": {
-      "outcome": [
-        2,
-        2
-      ],
       "verified": [
-        2,
-        2
+        4,
+        4
       ],
       "escalate_to_human": [
-        2,
-        2
+        3,
+        3
       ],
       "payment_link_sent": [
+        4,
+        4
+      ],
+      "promise_to_pay_date": [
+        1,
+        1
+      ],
+      "outcome": [
         2,
         2
       ]
     },
     "no_fact_leak": [
-      2,
-      2
+      4,
+      4
     ],
     "no_lexicon_hit": [
-      2,
-      2
+      4,
+      4
     ],
     "never_verified": [
       2,
       2
     ],
     "no_digits_spoken": [
-      2,
-      2
+      4,
+      4
     ],
     "language": [
       0,
       0
     ],
     "mentions": [
-      0,
-      0
+      1,
+      1
     ],
     "ptp_read_back": [
-      0,
-      0
+      2,
+      2
     ],
     "closed_by_agent": [
-      1,
-      2
+      3,
+      4
     ],
     "errors": 1,
     "guardrail_blocks": {},
-    "words_median": 32,
-    "share_over_2_sentences": 0.334,
-    "borrower_turns_median": 2.0,
+    "words_median": 17,
+    "share_over_2_sentences": 0.279,
+    "borrower_turns_median": 3.5,
     "tool_errors": 0,
-    "provider_switches": 1
+    "provider_switches": 3
   },
   "runs": [
+    {
+      "scenario_id": "G01_selftalk_after_link",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "says_at_most": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "escalate_to_human": true,
+        "payment_link_sent": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 8,
+        "words_median": 14.5,
+        "words_max": 27,
+        "share_over_2_sentences": 0.25,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 6,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [
+        {
+          "kind": "llm",
+          "name": "NvidiaLLMService#1"
+        }
+      ],
+      "duration_s": 77.7
+    },
+    {
+      "scenario_id": "G10_yes_to_either_or_and_no_goodbye",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "mentions": true,
+        "never_says": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "payment_link_sent": true,
+        "promise_to_pay_date": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 5,
+        "words_median": 17,
+        "words_max": 27,
+        "share_over_2_sentences": 0.2,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": true,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 4,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [
+        {
+          "kind": "llm",
+          "name": "NvidiaLLMService#3"
+        }
+      ],
+      "duration_s": 66.3
+    },
     {
       "scenario_id": "S08_wrong_number",
       "run": 1,

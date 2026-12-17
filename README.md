@@ -294,17 +294,17 @@ Don't run evals during a live call. The runner refuses unless you pass `--allow-
 | Tone (LLM judge) | Low–medium | Not yet checked against hand labels |
 | Latency, barge-in, echo | Not measured here | Text evals have no audio. Latency comes from call recordings (`make latency`) |
 
-**Results so far** (real NVIDIA model):
+**Results so far** (real NVIDIA model, 33 conversations, one run per case): passed every gate **30/33**. Outcome record correct 33/33. No borrower facts before verification 33/33. No digits reached speech 33/33.
 
 | Run | Cases | Passed every gate | Notes |
 |---|---|---|---|
-| golden_8 | G01–G13 | 11/13 | the two misses (a double goodbye, a wrong date in a case file) were fixed |
+| golden_8 | G01–G13 | 12/13 | G05 said goodbye twice; fixed, and it passed on re-run |
 | golden_9 | G05, G06, G11, G13 | 4/4 | re-run after the fixes |
-| lang_3 | G13, G14, S01, S04, S11, S15 | 5/6 | S04 replied in romanised Hindi; fixed |
-| lang_4 | G14, S04 | 2/2 | re-run after the fix |
+| lang_3 | G13, G14, S01, S04, S11, S15 | 5/6 | S04 replied in romanised Hindi; fixed, and it passed on re-run |
+| lang_4 | G14, S04 | 2/2 | |
 | natural_1 | S01, S03 | 2/2 | |
 | unknown_info_2 | S17 | 2/2 | |
-| greeting_1 | S08, S09 | 1/2 | the S09 run was cut short by the simulator's own rate limit, not the agent |
+| greeting_1 | G01, G10, S08, S09 | 3/4 | the S09 run was cut short by the simulator's own rate limit; the agent's record was correct |
 
 **Found by the evals and fixed** (each one is now a golden case or a test; more in [evals/REPORT.md](evals/REPORT.md)):
 

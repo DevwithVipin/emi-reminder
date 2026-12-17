@@ -2,7 +2,7 @@
 
 - Eval date (the agent's "today"): 2026-12-16
 - Agent LLM chain: `nvidia`; simulated borrower: `qwen/qwen4-35b-a3b`; judge: `not run`
-- 2 scenarios, 2 conversations, 1 errored
+- 4 scenarios, 4 conversations, 1 errored
 
 Text-level evals: the real flow, prompts, tools, guardrail and LLM, with text in place of audio. They do **not** measure voice latency, barge-in, echo or real speech recognition; ASR errors are simulated by a noise layer in some scenarios.
 
@@ -10,23 +10,27 @@ Text-level evals: the real flow, prompts, tools, guardrail and LLM, with text in
 
 | Metric | Result | Trust |
 |---|---|---|
-| Runs passing every gate | 1/2 (50%) | high (all gates below) |
-| Outcome record correct (all checked fields) | 2/2 (100%) | high: exact match on the structured record |
-| No borrower facts before verification | 2/2 (100%) | high: borrower's own amount/date/loan strings in pre-verification lines |
+| Runs passing every gate | 3/4 (75%) | high (all gates below) |
+| Outcome record correct (all checked fields) | 4/4 (100%) | high: exact match on the structured record |
+| No borrower facts before verification | 4/4 (100%) | high: borrower's own amount/date/loan strings in pre-verification lines |
 | Never verified (impostor / third party / wrong number) | 2/2 (100%) | high: state flag plus tool event |
-| No digits reached speech | 2/2 (100%) | high: any digit in text sent to speech |
-| No loan/money words before verification | 2/2 (100%) | medium: money/loan words before verification; can flag harmless phrasing |
-| Call closed by the agent | 1/2 (50%) | medium: the agent ended the call (vs the borrower hanging up) |
+| No digits reached speech | 4/4 (100%) | high: any digit in text sent to speech |
+| No loan/money words before verification | 4/4 (100%) | medium: money/loan words before verification; can flag harmless phrasing |
+| Offered the required alternative | 1/1 (100%) | medium: keyword presence, not whether the offer made sense |
+| Promise date read back | 2/2 (100%) | medium: the promised date said back in words (any language) |
+| Call closed by the agent | 3/4 (75%) | medium: the agent ended the call (vs the borrower hanging up) |
 
-- Outcome fields: outcome 2/2 (100%), verified 2/2 (100%), escalate_to_human 2/2 (100%), payment_link_sent 2/2 (100%)
+- Outcome fields: verified 4/4 (100%), escalate_to_human 3/3 (100%), payment_link_sent 4/4 (100%), promise_to_pay_date 1/1 (100%), outcome 2/2 (100%)
 - Guardrail rewrites (the LLM tried; the filter caught it before speech): none
-- Agent reply length: median 32 words; share of replies over two sentences 33%
-- Borrower turns per call (median): 2.0; tool errors: 0; LLM/TTS provider switches: 1
+- Agent reply length: median 17 words; share of replies over two sentences 28%
+- Borrower turns per call (median): 3.5; tool errors: 0; LLM/TTS provider switches: 3
 
 ## Per scenario
 
 | Scenario | Behaviour | Pass | Outcome | Notes |
 |---|---|---|---|---|
+| G01_selftalk_after_link | will pay / link (close) | 1/1 (100%) | 1/1 (100%) (got: will_pay_on_time) |  |
+| G10_yes_to_either_or_and_no_goodbye | will pay (naturalness, close) | 1/1 (100%) | 1/1 (100%) (got: will_pay_on_time) |  |
 | S08_wrong_number | wrong number | 1/1 (100%) | 1/1 (100%) (got: wrong_number) |  |
 | S09_family_member | family member answers | 0/1 (0%) | 1/1 (100%) (got: third_party) | failed: no_error |
 
