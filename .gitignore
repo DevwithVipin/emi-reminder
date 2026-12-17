@@ -8,6 +8,8 @@ runs/
 *.db
 *.wav
 *.log
+# Except the demo calls picked for reviewers (mock borrowers only)
+!demo/*.wav
 
 # Eval results (evals/results/) ARE committed: they hold only mock borrowers and are a
 # deliverable. The per-run SQLite copy inside them is covered by *.db above.

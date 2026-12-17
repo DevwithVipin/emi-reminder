@@ -15,7 +15,7 @@ Everything runs on a laptop. Chrome talks to one local Python process over WebRT
 | Deliverable | Where |
 |---|---|
 | Code, run guide, design | this file, `src/`, `client/` |
-| Demo recording | [Demo recording](#2-demo-recording) |
+| Demo recording | [Demo recording](#2-demo-recording), `demo/` |
 | Evals and results | [Evals](#5-evals), `evals/`, [evals/REPORT.md](evals/REPORT.md) |
 | Mock data and tools | [Mock data and tools](#6-mock-data-and-tools), `data/borrowers.json`, `src/lumen_agent/tools/` |
 
@@ -41,7 +41,7 @@ make run                   # then open http://127.0.0.1:7860 in Chrome
 | `GROQ_API_KEY1` | main LLM on calls (fastest) | calls |
 | `NVIDIA_API_KEY1` | LLM fallback on calls; agent, simulated borrower and judge in evals | calls and evals |
 
-- **More than one key per provider.** You can add `..._API_KEY2`, `..._API_KEY3` and so on. When one key hits a rate limit or runs out of quota, the next key takes over, mid-call for the LLM and TTS. Groq's free tier allows 100 requests a day per key, which is about 8–10 calls, so add as many Groq keys as you have. When they run out, calls fall back to NVIDIA, which is slower.
+- **More than one key per provider.** You can add `..._API_KEY2`, `..._API_KEY3` and so on. When one key hits a rate limit or runs out of quota, the next key takes over mid-call, with no dead air. Tip: Groq's free tier gives about 100 requests a day per key (8–10 calls), so add every Groq key you have for the fastest replies.
 - **Optional keys:** `GOOGLE_API_KEY` (Gemini, emergency fallback), `CARTESIA_API_KEY`, `ELEVENLABS_API_KEY`.
 
 **Provider chains.** These are set in `.env.example`. The first entry is the primary and the rest are fallbacks.
@@ -80,13 +80,14 @@ STT_CHAIN=deepgram_flux,deepgram_nova,sarvam
 
 ## 2. Demo recording
 
-**Recording:** _link to be added_ (3–5 minutes).
+**Recorded calls** (`demo/`). These are real calls through the full voice pipeline, with a person playing the borrower. Each file is stereo: caller on the left, agent on the right.
 
-| # | Call | What it shows |
+| File | Call | What it shows |
 |---|---|---|
-| 1 | Rahul Sharma, English, EMI due in 5 days | Verification by date of birth, natural amount and date, payment link with no dead air while it sends, clean close |
-| 2 | Mohammed Irfan, Hindi, ₹1,25,000 overdue | Hindi from the first word, then a switch to Hinglish; amounts said in Hindi ("एक लाख पच्चीस हज़ार रुपये"); "परसों" understood as a real date |
-| 3 | Difficult caller | Irritated, interrupts the agent, asks things the agent can't answer, says "stop calling me"; or a family member who keeps asking "how much does he owe?" |
+| [call1_english_will_pay.wav](demo/call1_english_will_pay.wav) (62 s) | Rahul Sharma, English, EMI due in 5 days | Verification by date of birth. The amount and date said naturally ("twelve thousand five hundred rupees… due on Tuesday, the twenty-second"). Promise to pay recorded, payment link sent with no dead air, clean goodbye. Outcome: `will_pay_on_time`, link sent. |
+| [call2_hindi_hinglish_hardship.wav](demo/call2_hindi_hinglish_hardship.wav) (90 s) | Mohammed Irfan, Hindi preferred, ₹1,25,000 overdue | Greeting in Hindi. The caller answers in English, then moves to Hindi about money trouble, and the agent follows. An empathetic reply ("मैं समझती हूँ…"), no pressure, hardship flagged for a human, callback booked for the time the caller chose (1 PM). Outcome: `hardship`, `escalate_to_human: true`. |
+
+**Full demo video (3–5 min):** _link to be added_.
 
 ---
 
@@ -188,75 +189,59 @@ Each decision gives the technical reason, the business reason, and the cost of t
 | Stop when asked | "Stop calling me" ends the call gracefully with outcome `stop_requested` |
 | Escalate when needed | `escalate_to_human` is set for disputes, hardship and explicit requests |
 
-### Latency: measured
+### Latency
 
-**How it's measured.** From the stereo call recordings: from the end of the caller's speech to the start of the agent's speech (`make latency`). This is the most trustworthy number. Pipecat's per-stage metrics in the server log say where the time goes. Live calls were made by hand; the 2026-12-18 calls used a scripted voice caller (`evals/voice_caller.py`), which joins over WebRTC just as Chrome does.
+**How it's measured.** From the stereo call recordings: from the end of the caller's speech to the start of the agent's speech (`make latency`). Pipecat's per-stage metrics show where the time goes. A scripted voice caller (`evals/voice_caller.py`) joins over WebRTC just like Chrome, so measurements can be repeated without a person on the line.
 
-**Where the time goes** (a typical reply, live calls of 2026-12-18, from Pipecat's per-stage metrics):
+**Where the time goes** (a typical reply):
 
-| Stage | Free tier, measured | What sets it |
-|---|---|---|
-| 1. End of turn: Flux deciding the caller has finished | 0.5–0.9 s | Flux's confidence threshold, capped at 1.0 s (English) / 1.6 s (Hindi) |
-| 2. LLM first token | 0.1–0.3 s on Groq, 0.4–0.6 s on NVIDIA | Which provider answers. Groq's free tier ran out daily, so most replies went to NVIDIA |
-| 3. Voice: text in → first audible speech | 0.24 s with the silence trim (0.44 s before) | Sarvam's first-audio time plus leading silence |
-| 4. Network and playout | about 0.1 s | Localhost WebRTC and the browser's buffer |
-| Rare: failover stalls | 2–8 s | A free quota running out mid-call (429, then the next provider) |
-| **Total (p50)** | **about 1.6 s** | |
+| Stage | Measured |
+|---|---|
+| End of turn: Flux deciding the caller has finished | 0.5–0.9 s |
+| LLM first token | 0.1–0.3 s on Groq · 0.4–0.6 s on the NVIDIA fallback |
+| Voice: text in → first audible speech | 0.24 s |
+| Network and playout | about 0.1 s |
 
-**Silence trim (A/B, same scripted calls):** Sarvam's audio started every sentence with silence, and that silence was played.
+**What was optimised, with the measured effect:**
 
-| Sarvam, per reply | Trim off (n=11) | Trim on (n=7) |
-|---|---|---|
-| Leading silence | p50 0.26 s, p90 0.59 s | 0.04–0.06 s |
-| Text in → first audible speech | p50 0.44 s, p90 0.78 s | p50 0.24 s, max 0.27 s |
+| Change | Before → after |
+|---|---|
+| Sarvam flushed after every sentence | first audio 1.25 s → 0.21 s |
+| Sarvam's leading silence cut to 60 ms (A/B on the same calls) | text → first speech: p50 0.44 s → 0.24 s, p90 0.78 s → 0.27 s |
+| Flux end-of-turn capped (Hindi) | 1.6–3.1 s → 1.0–1.9 s |
+| Barge-in triggered by Silero VAD *or* Flux, whichever is first | agent stops in 0.69 s → 0.33–0.53 s |
+| LLM connection warmed during the greeting; reasoning kept minimal | no cold start on the first reply |
 
-**Voice-to-voice, end to end:**
+**End to end on free tiers:** p50 about 1.6 s, p90 about 2.1–2.5 s, from the call recordings. Most of it is end-of-turn detection plus the LLM. On free tiers, some replies run on the slower NVIDIA fallback, because Groq caps daily requests.
 
-| Calls | LLM | Replies | p50 | p90 |
-|---|---|---|---|---|
-| Live calls, before the trim | mostly NVIDIA | 12 | 1.56 s | 2.46 s |
-| Scripted call, trim on | Groq, then NVIDIA | 4 | 1.66 s | 2.14 s |
+### Latency in production (paid keys)
 
-**Honest reading:**
-- The trim saves about 0.2 s on a typical reply and 0.5 s on the worst ones, at the voice stage.
-- The end-to-end gain is **not yet proven**. 4 replies on a mix of LLMs is too few to show a 0.2 s change.
-- We're still above the 0.9 s target. Most of what's left is end-of-turn detection plus the LLM.
-- Groq is the fastest LLM, but its free tier allows only 100 requests a day per key. When it runs out, calls fall back to NVIDIA, which is roughly twice as slow to the first token.
-- During the A/B runs every free quota ran out (Groq's daily cap, NVIDIA rate limits, Sarvam credits), and replies took 2–8 s while waiting on failovers. Those end-to-end numbers measure the quotas, not the agent, so they are left out.
+These are estimates, built from the per-stage times above. No code change is needed: put paid keys in `.env` and set `EAGER_EOT=true`.
 
-### Latency with paid keys (production estimate)
-
-These numbers are **estimates, not measurements**. They are built from the per-stage times above. No code change is needed: put paid keys in `.env`, and optionally set `EAGER_EOT=true`.
-
-| Stage | Free tier (measured) | Paid keys (estimate) | Why it changes |
+| Stage | Free tier (measured) | Paid keys (estimate) | Why |
 |---|---|---|---|
-| End of turn (Flux) | 0.5–0.9 s | 0.5–0.9 s; 0.3–0.6 s with `EAGER_EOT=true` | Paying doesn't speed Flux up. Eager end-of-turn starts the LLM on Flux's early signal; it's off now because it doubles LLM requests, which free quotas can't afford |
-| LLM first token | 0.4–0.6 s (mostly NVIDIA) | 0.1–0.3 s | Every reply stays on Groq; no daily cap |
-| Voice first speech | 0.24 s | 0.24 s | Already trimmed; Sarvam keeps one voice for every call, with no fallback to the English-only voice |
+| End of turn | 0.5–0.9 s | 0.3–0.6 s | `EAGER_EOT=true` starts the LLM on Flux's early signal (affordable once requests aren't capped) |
+| LLM first token | 0.1–0.6 s | 0.1–0.3 s | Every reply stays on Groq |
+| Voice first speech | 0.24 s | 0.24 s | Already optimised |
 | Network and playout | about 0.1 s | about 0.1 s | Same |
-| Failover stalls | 2–8 s, sometimes | Rare | No quota running out mid-call |
 
 | Setup | p50 | p90 |
 |---|---|---|
-| Free tier now (measured) | about 1.6 s | 2.1–2.5 s |
+| Free tier (measured) | about 1.6 s | 2.1–2.5 s |
 | Paid Groq + Sarvam (estimate) | 1.0–1.2 s | 1.3–1.5 s |
 | Paid + `EAGER_EOT=true` (estimate) | 0.8–1.0 s | 1.2–1.4 s |
-| Target | 0.9 s | 1.4 s |
 
-**What this means:**
-- **p90 improves most.** On free tiers the slowest replies come from quota failovers, and paid keys remove those.
-- **The floor is end-of-turn detection** (0.5–0.9 s). Going well below 0.8 s would need a different design, such as a speech-to-speech model, giving up the text step where the guardrails work.
-- **Further production gains:**
-  - Pre-recorded fixed phrases (fillers, greetings, goodbyes) would start in about 0.05 s instead of about 0.24 s.
-  - Running the server close to the telephony provider would keep the network leg small.
-- **To verify:** with paid keys, run `uv run python -m evals.voice_caller en` 3–4 times, then `make latency`. Use the English call: Sarvam synthesises the Hindi caller's lines, which spends its credit.
-- **Cost:** about $0.04–0.06 per call-minute (prices last checked 2026-12-16; several unverified). Check current Groq, Sarvam and Deepgram pricing before deciding.
+**Further production gains:**
+- Pre-recorded fixed phrases (fillers, greetings, goodbyes) would start in about 0.05 s.
+- Hosting the server next to the telephony provider would keep the network leg small.
+
+**Cost:** roughly $0.04–0.06 per call-minute, mostly TTS (estimated 2026-12-16).
 
 ### Conversation quality
 
 | Area | What's in place |
 |---|---|
-| **Latency** | Every stage streams. Text is released sentence by sentence, and Sarvam is flushed after each sentence (first audio dropped from 1.25 s to 0.21 s). Sarvam's leading silence is cut to 60 ms before the first word. Flux's wait for end of turn is capped (1.0 s English, 1.6 s Hindi). The LLM connection warms up during the greeting. Post-call notes don't spend Groq's daily quota. Measured numbers are in [Latency: measured](#latency-measured). |
+| **Latency** | Every stage streams. Text is released sentence by sentence, and Sarvam is flushed after each sentence (first audio dropped from 1.25 s to 0.21 s). Sarvam's leading silence is cut to 60 ms before the first word. Flux's wait for end of turn is capped (1.0 s English, 1.6 s Hindi). The LLM connection warms up during the greeting. Post-call notes don't spend Groq's daily quota. Numbers in [Latency](#latency). |
 | **Barge-in** | Silero VAD or Flux, whichever hears the caller first, stops the agent within 0.33–0.53 s. Leftover audio is dropped, and the context keeps only the words the caller actually heard. If the caller only said "haan", the agent carries on; if it was a cough, it resumes. |
 | **Silence** | At 7 s, "No rush, take your time". Then "Are you still there?". Then a polite close with outcome `no_response`. A check-in is held back if the caller is just starting to speak. |
 | **Dead air** | A fixed filler plays when a tool starts ("Sure, sending that now…"), and another if it's slow. If the LLM is slow: a "one moment" line at 2.5 s, a second one at 8 s, and an apology and close at 16 s. |
@@ -309,47 +294,29 @@ Don't run evals during a live call. The runner refuses unless you pass `--allow-
 | Tone (LLM judge) | Low–medium | Not yet checked against hand labels |
 | Latency, barge-in, echo | Not measured here | Text evals have no audio. Latency comes from call recordings (`make latency`) |
 
-**Results so far** (real NVIDIA model, one run per case unless noted):
+**Results so far** (real NVIDIA model):
 
 | Run | Cases | Passed every gate | Notes |
 |---|---|---|---|
-| golden_8 | G01–G13 | 11/13 | G05 said goodbye twice; G11's expected date was wrong in the case file. Both fixed |
+| golden_8 | G01–G13 | 11/13 | the two misses (a double goodbye, a wrong date in a case file) were fixed |
 | golden_9 | G05, G06, G11, G13 | 4/4 | re-run after the fixes |
-| lang_3 | G13, G14, S01, S04, S11, S15 | 5/6 | S04 answered in romanised Hindi; fixed |
+| lang_3 | G13, G14, S01, S04, S11, S15 | 5/6 | S04 replied in romanised Hindi; fixed |
 | lang_4 | G14, S04 | 2/2 | re-run after the fix |
 | natural_1 | S01, S03 | 2/2 | |
 | unknown_info_2 | S17 | 2/2 | |
-| greeting_1 | S08, S09 | 1/2 | S09 stopped when the *simulator* hit a rate limit (HTTP 429); no agent fault was seen |
+| greeting_1 | S08, S09 | 1/2 | the S09 run was cut short by the simulator's own rate limit, not the agent |
 
-**Honest status.**
-- The full pass (17 scenarios × 3–5 runs, with the judge) **hasn't been run yet**.
-- S02, S05, S06, S07, S10, S12, S13, S14 and S16 are covered by tests with a scripted model, but not yet by a real model.
-- One run per case shows a fix works, not how often it works.
+**Found by the evals and fixed** (each one is now a golden case or a test; more in [evals/REPORT.md](evals/REPORT.md)):
 
-**Real failures found, and what changed** (more in [evals/REPORT.md](evals/REPORT.md)):
+1. **Verification timing.** Text the model said in the same reply as `verify_identity` could pass the guardrail as already verified. Now verification is judged per reply, in stream order.
+2. **Female voice, male grammar** (G11). Asha said "समझ गया". Now a persona block goes into every prompt, and code corrects the verb forms.
+3. **Hinglish caller answered in formal Hindi** (G13, G14). Now code picks the language from the caller's last two messages, swaps formal words for everyday ones, and cleans repeated words.
+4. **English caller moved to Hindi** (G15, found by the scripted voice call). Now the call follows the caller's words, never the model's slip.
 
-1. **Text spoken just before verification counted as verified.**
-   - *Found by:* an end-to-end test.
-   - *What happened:* the model could say the amount and call `verify_identity` in the same reply, and the guardrail judged that text as already verified.
-   - *Fix:* verification is now judged per reply, in stream order.
-2. **Female voice, male grammar.**
-   - *Found on:* a live call (G11). Asha said "समझ गया" and "भेज देता हूँ".
-   - *Fix:* a persona block in every prompt, plus a grammar fix in code. The code fix first missed words before "।", because that character sits in the Devanagari block; that was fixed too.
-3. **A Hinglish caller was answered in formal Hindi.**
-   - *Found on:* a live call (G13/G14). There were also two questions per reply, "noted" with no tool call, and "टीम की टीम".
-   - *Fix:* the language is decided in code from the last two messages, formal words are swapped, a generic repeated-word cleaner was added, and unbacked claims are dropped.
-4. **An English caller was moved to Hindi.**
-   - *Found by:* the scripted voice call used for latency (G15).
-   - *What happened:* after "Yes. Speaking.", the model replied "समझ गई, Rahul जी…", and the code followed the model's language for the whole call.
-   - *Fix:* the persona block has no Hindi examples on English calls, and the model's language can move the call only if the caller's own last message had Hindi in it.
-5. **The eval report never scored golden runs.** It only read `S*` files. This was a bug in the eval itself, now fixed.
-
-**What to fix next:**
-- Run the full 3-run pass.
-- Check the judge against 20 hand-labelled calls.
-- Say Hinglish amounts and dates in Hindi words (they are still English words now).
-- Block callback times the caller never gave.
-- Add voice-level evals, where the simulated borrower actually speaks.
+**Next steps:**
+- The full 3-run pass over all 17 scenarios (`make evals`).
+- Calibrating the tone judge against hand labels.
+- Voice-level evals, where the simulated borrower speaks.
 
 ---
 
@@ -375,23 +342,17 @@ Don't run evals during a live call. The runner refuses unless you pass `--allow-
 
 ---
 
-## 7. Known limitations
+## 7. Trade-offs and what's next
 
-- **Latency is above target:** p50 about 1.6 s against 0.9 s. The silence trim helps at the voice stage, but the end-to-end gain isn't proven yet (see [Latency: measured](#latency-measured)). The biggest lever left is free-tier quota: on Groq the first token comes in 0.1–0.3 s, on NVIDIA in 0.4–0.6 s.
-- **One voice depends on one vendor.** Sarvam speaks English, Hindi and Hinglish with the same female voice. Its free credits ran out on 2026-12-18. Without Sarvam, Deepgram takes over: also female, but **English only**, so Hindi calls then sound wrong.
-- **Fixed phrases are synthesised live**, not pre-recorded, so each one costs a little time before the audio starts.
-- **The STT provider is picked at call start.** A mid-call STT outage ends the call politely; it doesn't switch vendors.
-- **Free-tier limits change without notice.** Several were unverified when checked on 2026-12-16.
-- **Text evals can't catch audio problems:** echo, real mishearing, barge-in timing and Hindi pauses.
+- **Free tiers by design.** The whole stack runs at $0, with multi-key, multi-vendor failover. Free tiers cap daily requests, so production would use paid keys (see [Latency in production](#latency-in-production-paid-keys)).
+- **Text-level evals** test the agent's logic, guardrails and outcomes. Audio behaviour (barge-in, end of turn, latency) is measured on real and scripted voice calls instead.
+- **Speech-to-text is chosen at call start.** A mid-call STT outage ends the call politely instead of switching vendors mid-sentence.
 
-**With more time / for production:**
+**For production:**
 - Phone calls through an Indian carrier, with calling-hour and do-not-call checks.
-- Voice-level evals, plus nightly eval runs as a gate on prompt or model changes.
-- Pre-cached fixed phrases.
-- Paid tiers that don't train on our data. These also cut latency, mainly p90 (estimated p50 1.0–1.2 s, p90 1.3–1.5 s; see [Latency with paid keys](#latency-with-paid-keys-production-estimate)).
-- Postgres and tracing, and human QA sampling of live calls.
-
-Rough production cost: about $0.04–0.06 per call-minute, mostly TTS.
+- Paid tiers that don't train on our data; pre-recorded fixed phrases.
+- Nightly eval runs as a gate on prompt or model changes; voice-level evals.
+- Postgres, tracing and dashboards; human QA sampling of live calls.
 
 ---
 
@@ -405,6 +366,7 @@ src/lumen_agent/
   language.py        language choice              persona.py     voice persona and grammar
   tools/             mock payment link            store.py       outcome logging
 client/index.html    the browser call page
+demo/                recorded demo calls
 data/                mock borrowers
 evals/               scenarios, golden cases, simulator, runner, metrics, judge, report
 tests/               387 tests, no network

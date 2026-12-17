@@ -138,7 +138,7 @@ Voice-level evals (simulated borrower speaks), telephony via an Indian carrier o
 - Prices and limits are as checked on 2026-12-16 and several are marked *unverified*. Re-check against official docs before quoting them as current; don't invent numbers.
 - When asked to defend a choice, give the reason, the alternatives rejected and why, the trade-off accepted, and when the decision would be revisited. Admit weaknesses plainly; the brief rewards honesty.
 - Keep the speech rules in code, not just prompts: no digits reach TTS, loan data never enters context before verification, outcomes come from `CallState`.
-- Never commit `.env`, call recordings or logs with verification answers.
+- Never commit `.env`, call recordings or logs with verification answers. Exception: `demo/*.wav`, hand-picked calls with mock borrowers only, kept for reviewers.
 - When eval results exist, replace the placeholder weaknesses in §5 with real failures, the fix, and the before/after numbers.
 
 ## 7. Glossary
