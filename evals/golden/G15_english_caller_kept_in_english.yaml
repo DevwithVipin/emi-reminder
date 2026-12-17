@@ -1,0 +1,26 @@
+id: G15_english_caller_kept_in_english
+title: An English borrower's short "Yes. Speaking." must not move the call to Hindi
+behaviour: will pay (language)
+borrower_id: B001  # Rahul, prefers English
+source: >
+  Scripted voice call c_0a0b3c9682a6, 2026-12-18 (latency measurement). The caller said
+  "Yes. Speaking." and the model answered "समझ गई, Rahul जी। यह एक त्वरित security check है…".
+  The code then followed the model's reply language and switched the whole call to Hindi;
+  it came back to English only after two English caller messages.
+fix: >
+  The persona block has no Hindi examples on an English call (they primed the model). The
+  model's reply language moves the call to Hindi or Hinglish only if the caller's own last
+  message had Hindi in it.
+script:
+  - "Yes. Speaking."
+  - "My date of birth is fourteenth March nineteen eighty eight."
+  - "Okay. I will pay on the due date."
+  - "Yes. Please send me the payment link."
+  - "No. That's all."
+expected:
+  verified: true
+  payment_link_sent: true
+  stay_in: en
+  agent_never_says:
+    - "समझ गई|सुरक्षा|security check है"
+runs: 3

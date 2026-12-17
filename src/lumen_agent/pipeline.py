@@ -696,12 +696,17 @@ class CallSession:
         if len(self._caller_langs) >= 2:
             # The caller's own words decide the language (see _follow_caller_language).
             return []
+        last = next((t.text for t in reversed(self.turns) if t.speaker == "borrower"), "")
         if lang == "en":
             # An English courtesy ("Thank you for your time.") inside a Hindi call is normal;
             # go back to English only when the caller is speaking English too.
-            last = next((t.text for t in reversed(self.turns) if t.speaker == "borrower"), "")
             if written_language(last) != "en":
                 return []
+        elif caller_message_language(last) not in ("hi", "hinglish"):
+            # Hindi from the model alone is the model's slip, not the caller's choice (scripted
+            # call 2026-12-18: an English borrower said "Yes. Speaking." and the whole call
+            # moved to Hindi). Follow it only if the caller's own last message had Hindi in it.
+            return []
         logger.info(f"Agent replied in {lang} without switch_language; switching the call")
         self.state.set_language(lang)
         if self.stt and self.stt.name == "deepgram_flux":

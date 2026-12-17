@@ -40,10 +40,13 @@ async def summarize(settings: Settings, record: OutcomeRecord, turns: list[Turn]
     prompt = PROMPT.format(
         outcome=record.outcome, ptp=record.promise_to_pay_date, esc=record.escalate_to_human, transcript=transcript
     )
+    # Notes are written after the call, so speed doesn't matter: Groq goes last. Its free tier
+    # allows 100 requests a day per key and model (checked 2026-12-18), and they are worth more as
+    # live replies, where Groq is the fastest provider.
+    providers = sorted((n for n in settings.llm_providers if n in ENDPOINTS), key=lambda n: n == "groq")
     attempts = [
         (name if i == 0 else f"{name}#{i + 1}", name, key)
-        for name in settings.llm_providers
-        if name in ENDPOINTS
+        for name in providers
         for i, key in enumerate(settings.keys(name))
     ]
     # Each key in turn: a 429 or quota error on one key moves on to the next.

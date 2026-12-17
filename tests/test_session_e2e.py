@@ -369,3 +369,50 @@ def test_voice_failover_apology_keeps_the_persona():
     from lumen_agent.flow.phrases import phrase
 
     assert "करूँगी" in phrase("voice_failover", "hi")
+
+
+def hindi_slip_policy(messages, tools):
+    """The model answers in Hindi whatever the caller said (scripted call 2026-12-18)."""
+    last = messages[-1]
+    if "confirm_identity" in tools and last.get("role") == "user":
+        return [("call", "confirm_identity", {"who": "borrower"})]
+    if "verify_identity" in tools:
+        return [("say", "समझ गई, Rahul जी। आपका date of birth बताइए?")]
+    return happy_path_policy(messages, tools)
+
+
+@pytest.mark.parametrize("caller, expected", [
+    ("Yes. Speaking.", "en"),  # the model's slip: the call stays in English
+    ("हाँ जी, मैं राहुल बोल रहा हूँ।", "hi"),  # the caller spoke Hindi: the call follows
+])
+async def test_model_hindi_moves_the_call_only_if_the_caller_spoke_hindi(tmp_path, caller, expected):
+    settings = Settings(_env_file=None, idle_checkin_s=0, record_calls=False)
+    text_in, speech = TextInput(), TextSpeech(quiet_s=0.3)
+    session = CallSession(
+        borrower=BorrowerRepository().get("B001"), settings=settings, today=TODAY,
+        input_processor=text_in, output_processor=speech, turn_strategies=ExternalUserTurnStrategies(),
+        llm=ScriptedLLM(hindi_slip_policy),
+        payment_links=MockPaymentLinkService((0.0, 0.0), 0.0, random.Random(0)),
+        store=OutcomeStore(tmp_path), write_notes=False, enable_idle=False,
+        now_fn=lambda: datetime(2027, 1, 10, 11, 0, tzinfo=TIMEZONE),
+    )
+    run = asyncio.create_task(session.run())
+    try:
+        await asyncio.sleep(0.3)
+        await session.start()
+        assert await speech.wait_until_done(10)
+        await text_in.say(caller)
+        speech.expect_reply()
+        assert await speech.wait_until_done(10)
+        assert session.state.language == expected
+    finally:
+        await session.worker.cancel(reason="test cleanup")
+        await asyncio.wait_for(run, 10)
+
+
+def test_english_persona_block_has_no_hindi():
+    from lumen_agent.persona import persona_prompt
+
+    assert not any("ऀ" <= ch <= "ॿ" for ch in persona_prompt("en"))
+    assert "a woman" in persona_prompt("en")
+    assert "समझ गई" in persona_prompt("hi")

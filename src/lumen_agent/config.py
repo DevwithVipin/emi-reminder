@@ -93,6 +93,8 @@ class Settings(BaseSettings):
     llm_temperature: float = 0.3
     llm_max_tokens: int = 150
     record_calls: bool = True
+    # Cut Sarvam's leading silence (0.15-0.8 s per sentence). Off only to measure the difference.
+    tts_trim_silence: bool = True
     host: str = "127.0.0.1"
     port: int = 7860
 

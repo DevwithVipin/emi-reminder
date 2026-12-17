@@ -121,3 +121,69 @@ def test_audio_still_owed_for_an_interrupted_reply_is_dropped():
         assert tts._sentences["new"][0][1] > 0  # its audio length was measured
 
     asyncio.run(run())
+
+
+# --- Leading silence (2026-12-18: Sarvam sent 0.15-0.8 s of silence before each sentence) ------
+
+
+def pcm(silence_s, tone_s, rate=22050):
+    import numpy as np
+
+    t = np.arange(int(rate * tone_s)) / rate
+    tone = (0.3 * 32767 * np.sin(2 * np.pi * 220 * t)).astype("<i2")
+    return np.zeros(int(rate * silence_s), dtype="<i2").tobytes() + tone.tobytes()
+
+
+def chunks(data, n=4):
+    import base64
+
+    size = len(data) // n // 2 * 2
+    parts = [data[i:i + size] for i in range(0, len(data), size)]
+    return [{"type": "audio", "data": {"audio": base64.b64encode(p).decode()}} for p in parts]
+
+
+def test_trim_keeps_a_short_lead_before_speech():
+    from lumen_agent.services.sarvam_tts import trim_leading_silence
+
+    rate = 22050
+    out = trim_leading_silence(pcm(0.6, 0.3), rate, keep_s=0.06)
+    lead = len(out) / 2 / rate - 0.3
+    assert 0.04 <= lead <= 0.08  # 0.6 s of silence became about 60 ms
+    assert trim_leading_silence(pcm(0.4, 0.0), rate, 0.06) is None  # no speech yet: hold
+
+
+def played(messages, flushes):
+    async def run():
+        tts, ws, closed = make(messages)
+        tts._sample_rate = 22050
+        frames = []
+
+        async def append(cid, frame):
+            frames.append((cid, frame.audio))
+
+        tts.append_to_audio_context = append
+        for cid, i in flushes:
+            tts._sentences.setdefault(cid, []).append(["x", 0.0])
+            tts._flushes.append((cid, i))
+        await tts._receive_messages()
+        return tts, frames
+
+    return asyncio.run(run())
+
+
+def test_first_sentence_starts_almost_at_once_later_ones_keep_a_pause():
+    rate = 22050
+    msgs = chunks(pcm(0.6, 0.4)) + [final()] + chunks(pcm(0.6, 0.4)) + [final()]
+    tts, frames = played(msgs, [("reply", 0), ("reply", 1)])
+    first = b"".join(a for _, a in frames[: len(frames) // 2])
+    total = sum(len(a) for _, a in frames) / 2 / rate
+    # 1.2 s of silence went in; about 0.06 + 0.25 s is left.
+    assert 1.0 <= total <= 1.15
+    assert len(first) / 2 / rate < 0.6
+    # The heard-text bookkeeping counts only the audio actually played.
+    assert abs(sum(s for _, s in tts._sentences["reply"]) - total) < 0.01
+
+
+def test_a_sentence_with_no_speech_still_plays_at_its_final():
+    tts, frames = played(chunks(pcm(0.3, 0.0), 2) + [final()], [("reply", 0)])
+    assert sum(len(a) for _, a in frames) == len(pcm(0.3, 0.0))

@@ -54,9 +54,10 @@ STT_KEYS = {"deepgram_flux": "deepgram_api_key", "deepgram_nova": "deepgram_api_
 # Flux end-of-turn confidence, and the longest Flux waits after speech before ending the turn
 # anyway (its default is 5 s). Measured on synthesised replies (end of speech -> turn stop):
 # Hindi at 0.8 took 1.6-3.1 s, at 0.7 1.0-1.8 s; English at 0.7 0.7-0.9 s. Hindi still gets more
-# patience than English because Hindi speakers often pause mid-sentence.
+# patience than English because Hindi speakers often pause mid-sentence. The English cap was cut
+# from 1.2 s to 1.0 s (2026-12-18): it only bounds the slow tail, where Flux stays unsure.
 EOT_THRESHOLD = {"en": 0.7, "hi": 0.7}
-EOT_TIMEOUT_MS = {"en": 1200, "hi": 1600}
+EOT_TIMEOUT_MS = {"en": 1000, "hi": 1600}
 
 
 # A key that failed (quota, rate limit) is benched here and later
@@ -307,6 +308,7 @@ def make_tts(name: str, settings: Settings, lang: CallLanguage, key: str | None 
             api_key=key,
             settings=SarvamTTSService.Settings(voice=voice, language=language),
             text_aggregation_mode=TextAggregationMode.TOKEN,
+            trim_silence=settings.tts_trim_silence,
         )
     raise ProviderConfigError(f"Unknown TTS provider {name!r}")
 

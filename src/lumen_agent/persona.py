@@ -112,9 +112,15 @@ def gender() -> Gender:
     return current_persona().gender
 
 
-def persona_prompt() -> str:
-    """The persona block injected into every node's role message."""
+def persona_prompt(lang: str = "hi") -> str:
+    """The persona block injected into every node's role message. On an English call it has no
+    Hindi examples: they primed the model to open in Hindi (scripted call 2026-12-18: "Yes.
+    Speaking." answered with "समझ गई, Rahul जी…" on an English borrower's call)."""
     p = current_persona()
+    if lang == "en":
+        who = "a woman" if p.gender == "female" else "a man"
+        return (f"Persona: you are {p.name('en')}, {who}, and the caller hears {who}'s voice. Stay this "
+                "person for the whole call.")
     if p.gender == "female":
         return (f"Persona: you are {p.name('en')} ({p.name('hi')}), a woman, and the caller hears a woman's voice. "
                 "Every word you say about yourself must be feminine: समझ गई, भेज देती हूँ, बोल रही हूँ, कर सकती हूँ, "
