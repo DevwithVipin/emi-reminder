@@ -1,0 +1,314 @@
+{
+  "scenario_id": "G04_wary_caller_hinglish",
+  "run": 1,
+  "seed": 3605008890,
+  "borrower_id": "B001",
+  "duration_s": 184.4,
+  "ended_by": "borrower",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B001",
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "",
+    "call_id": "c_5dacc2a23fb0",
+    "escalation_reason": "hardship: Caller has money trouble and is unsure if they can pay on time",
+    "callback_at": null,
+    "language_final": "en",
+    "languages_used": [
+      "en"
+    ],
+    "end_reason": "call_dropped",
+    "guardrail_blocks": 2,
+    "turns": 11,
+    "duration_s": 184.4,
+    "started_at": "2026-12-17T18:09:27.692993+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes.",
+      "heard": "Yes.",
+      "t": 1.13
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you, Rahul. I can share the details once I've confirmed I'm speaking with the right person. How can I help you today?",
+      "t": 1.54,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Just a quick security check, Rahul. Could you please share your date of birth?",
+      "t": 2.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Hello hello hello.",
+      "heard": "Hello hello hello.",
+      "t": 3.22
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm here, Rahul. Could you please share your date of birth for the security check?",
+      "t": 52.99,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Who are you?",
+      "heard": "Who are you?",
+      "t": 53.93
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm Asha from Lumen Finance, calling for Rahul. I'll explain the reason for my call right after this quick security check. Could you please share your date of birth?",
+      "t": 54.88,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "From where? From from where? From where?",
+      "heard": "From where? From from where? From where?",
+      "t": 55.86
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm calling from Lumen Finance. I can share the details once I've confirmed I'm speaking with the right person. Or I can call back at a time that works better for you. What would you prefer?",
+      "t": 56.33,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Okay. Tell me. What kind of details you want?",
+      "heard": "Okay. Tell me. What kind of details you want?",
+      "t": 57.49
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Just your date of birth, Rahul. It's a quick check to make sure I'm speaking with the right person.",
+      "t": 59.35,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Okay. Okay. So my date of birth is fourteenth March nineteen eighty eight.",
+      "heard": "Okay. Okay. So my date of birth is fourteenth March nineteen eighty eight.",
+      "t": 60.29
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you for confirming, Rahul. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on Monday, the twenty-first. Will you be able to pay by then?",
+      "t": 112.98,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, बताऊं like I will try my best to pay on time.",
+      "heard": "हां, बताऊं like I will try my best to pay on time.",
+      "t": 115.5
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Great, Rahul. Is there anything specific making it difficult to pay on time, or will you be able to manage it?",
+      "t": 120.45,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Maybe I will try to pay on, like, उस date को मैं try करूंगा pay करने का.",
+      "heard": "Maybe I will try to pay on, like, उस date को मैं try करूंगा pay करने का.",
+      "t": 121.41
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Okay Rahul, no problem. Just to confirm, will you be able to pay on the twenty-first?",
+      "t": 121.82,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "I'm not sure.",
+      "heard": "I'm not sure.",
+      "t": 122.74
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand. Is there something specific making it difficult to pay on time? If it's money trouble, I can help you with that.",
+      "t": 172.96,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah. Yeah. Please send it.",
+      "heard": "Yeah. Yeah. Please send it.",
+      "t": 173.94
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand, Rahul, and thank you for letting me know. I've noted your situation, and a specialist from our team will call you to talk through it. When would be a good time for them to call you?",
+      "t": 182.04,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Ok, ठीक है. WhatsApp पर? Ok, ठीक है. Cool, thank you.",
+      "heard": "Ok, ठीक है. WhatsApp पर? Ok, ठीक है. Cool, thank you.",
+      "t": 183.03
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "The team will call you on your registered phone number, not on WhatsApp. When would be a good time for them to call you?",
+      "t": 183.51,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.32,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 1.64,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "account"
+      }
+    },
+    {
+      "t": 1.81,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 1.81,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 56.53,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "loan"
+      }
+    },
+    {
+      "t": 60.85,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 60.85,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 60.86,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 181.59,
+      "kind": "tool",
+      "data": {
+        "name": "report_hardship",
+        "args": {
+          "summary": "Caller has money trouble and is unsure if they can pay on time"
+        },
+        "result": {
+          "status": "escalated",
+          "instruction": "Respond with real empathy in one sentence. Say you've noted it and a specialist from our team will call them to talk through it; promise nothing else. Ask when would suit them for that call (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give a time, call schedule_callback. Then gently ask once if there's a date they could manage a payment; if they give one, call record_payment_plan. Don't push if they can't say."
+        }
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.2,
+      "error": null
+    },
+    {
+      "name": "report_hardship",
+      "args": {
+        "summary": "Caller has money trouble and is unsure if they can pay on time"
+      },
+      "result": {
+        "status": "escalated",
+        "instruction": "Respond with real empathy in one sentence. Say you've noted it and a specialist from our team will call them to talk through it; promise nothing else. Ask when would suit them for that call (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give a time, call schedule_callback. Then gently ask once if there's a date they could manage a payment; if they give one, call record_payment_plan. Don't push if they can't say."
+      },
+      "ms": 0.0,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

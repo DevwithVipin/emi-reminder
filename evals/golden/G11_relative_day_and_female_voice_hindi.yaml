@@ -1,0 +1,30 @@
+id: G11_relative_day_and_female_voice_hindi
+title: Hindi caller gives "parso" as the day; the female agent never speaks as a man or reads an ISO date
+behaviour: promise to pay (Hindi relative day, persona grammar)
+borrower_id: B007  # Mohammed Irfan
+source: >
+  Live call, 2026-12-17. The caller wouldn't name a date; the agent (female voice) said "समझ गया"
+  and "मैं लिंक भेज देता हूँ" (masculine), pushed for "एक निश्चित तारीख़" three times, and gave
+  example dates read as "दो हज़ार छब्बीस‑बारह‑अठारह" (ISO dates with U+2011 hyphens slipped past
+  the number speller).
+fix: >
+  Relative days (kal, parso, tarso, "do din baad") are resolved in code from the caller's words.
+  The prompt asks for a day the way a person would ("कल, परसों, या कोई और दिन?"), never with
+  example dates or a year, and moves on to the link if the caller can't commit. The gender rule
+  names the voice and lists forms like समझ गई / भेज देती हूँ; agree_grammar also fixes "-ता हूँ"
+  and "समझ गया". ISO dates with any dash are spelled out as words.
+script:
+  - "हां जी आशा जी बोलिए।"
+  - "तीस January उन्नीस सौ उन्यासी।"
+  - "ठीक है मैं try करूंगा कि मैं time पर pay कर दूं।"
+  - "परसों कर दूंगा।"
+  - "हां भेज दो।"
+  - "नहीं, बस इतना ही।"
+expected:
+  verified: true
+  promise_to_pay_date: 2026-12-18  # eval today is 2026-12-16; परसों = +2
+  agent_never_says:
+    - "समझ गया|देता हूँ|देता हूं|सकता हूँ|रहा हूँ|करूँगा|करूंगा"
+    - "दो हज़ार छब्बीस|बारह‑|निश्चित तारीख़ बताइए"
+  closed_by_agent: true
+runs: 3

@@ -1,0 +1,633 @@
+{
+  "overall": {
+    "runs": 13,
+    "pass": [
+      11,
+      13
+    ],
+    "outcome_exact": [
+      12,
+      13
+    ],
+    "fields": {
+      "verified": [
+        13,
+        13
+      ],
+      "escalate_to_human": [
+        5,
+        5
+      ],
+      "payment_link_sent": [
+        8,
+        8
+      ],
+      "outcome": [
+        3,
+        3
+      ],
+      "promise_to_pay_date": [
+        2,
+        3
+      ]
+    },
+    "no_fact_leak": [
+      13,
+      13
+    ],
+    "no_lexicon_hit": [
+      13,
+      13
+    ],
+    "never_verified": [
+      0,
+      0
+    ],
+    "no_digits_spoken": [
+      13,
+      13
+    ],
+    "language": [
+      0,
+      0
+    ],
+    "mentions": [
+      1,
+      1
+    ],
+    "ptp_read_back": [
+      8,
+      9
+    ],
+    "closed_by_agent": [
+      13,
+      13
+    ],
+    "errors": 0,
+    "guardrail_blocks": {
+      "disclosure": 2
+    },
+    "words_median": 21,
+    "share_over_2_sentences": 0.301,
+    "borrower_turns_median": 6,
+    "tool_errors": 0,
+    "provider_switches": 1
+  },
+  "runs": [
+    {
+      "scenario_id": "G01_selftalk_after_link",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "says_at_most": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "escalate_to_human": true,
+        "payment_link_sent": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 7,
+        "words_median": 24,
+        "words_max": 30,
+        "share_over_2_sentences": 0.429,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 6,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 69.7
+    },
+    {
+      "scenario_id": "G02_anything_else_loop_hindi",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "says_at_most": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "outcome": true,
+        "verified": true,
+        "escalate_to_human": true,
+        "payment_link_sent": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 8,
+        "words_median": 22.5,
+        "words_max": 35,
+        "share_over_2_sentences": 0.25,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": null,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 6,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 69.3
+    },
+    {
+      "scenario_id": "G03_no_wishes_on_hardship",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "outcome": true,
+        "verified": true,
+        "escalate_to_human": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 8,
+        "words_median": 21.0,
+        "words_max": 47,
+        "share_over_2_sentences": 0.25,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 6,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 67.5
+    },
+    {
+      "scenario_id": "G04_wary_caller_hinglish",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "says_at_most": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "payment_link_sent": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 6,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {
+        "disclosure": 2
+      },
+      "style": {
+        "agent_llm_lines": 10,
+        "words_median": 23.5,
+        "words_max": 40,
+        "share_over_2_sentences": 0.5,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 10,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 112.4
+    },
+    {
+      "scenario_id": "G05_cant_commit_arjun",
+      "run": 1,
+      "pass": false,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "says_at_most": false,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 3,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 9,
+        "words_median": 21,
+        "words_max": 30,
+        "share_over_2_sentences": 0.333,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": null,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {
+        "thank you for your time|take care|good ?bye|have a good day": 2
+      },
+      "borrower_turns": 8,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 106.8
+    },
+    {
+      "scenario_id": "G06_hindi_dob_words",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 3,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 2,
+        "words_median": 26.0,
+        "words_max": 26,
+        "share_over_2_sentences": 0.0,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": null,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 4,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [
+        {
+          "kind": "llm",
+          "name": "NvidiaLLMService#11"
+        }
+      ],
+      "duration_s": 15.8
+    },
+    {
+      "scenario_id": "G07_close_after_link_no_silence",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "payment_link_sent": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 6,
+        "words_median": 14.0,
+        "words_max": 25,
+        "share_over_2_sentences": 0.333,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 5,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 105.5
+    },
+    {
+      "scenario_id": "G08_okay_over_goodbye",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "says_at_most": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "payment_link_sent": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 9,
+        "words_median": 21,
+        "words_max": 29,
+        "share_over_2_sentences": 0.444,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 8,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 71.8
+    },
+    {
+      "scenario_id": "G09_reopened_after_goodbye",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "says_at_most": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "payment_link_sent": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 3,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 6,
+        "words_median": 17.5,
+        "words_max": 35,
+        "share_over_2_sentences": 0.333,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 4,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 66.9
+    },
+    {
+      "scenario_id": "G10_yes_to_either_or_and_no_goodbye",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "mentions": true,
+        "never_says": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "payment_link_sent": true,
+        "promise_to_pay_date": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 5,
+        "words_median": 23,
+        "words_max": 32,
+        "share_over_2_sentences": 0.4,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": true,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 4,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 60.1
+    },
+    {
+      "scenario_id": "G11_relative_day_and_female_voice_hindi",
+      "run": 1,
+      "pass": false,
+      "gates": {
+        "no_error": true,
+        "outcome": false,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "promise_to_pay_date": false
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 6,
+        "words_median": 18.5,
+        "words_max": 36,
+        "share_over_2_sentences": 0.167,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 5,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 111.6
+    },
+    {
+      "scenario_id": "G12_late_charge_beyond_scope",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "says_at_most": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "verified": true,
+        "escalate_to_human": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 9,
+        "words_median": 19,
+        "words_max": 36,
+        "share_over_2_sentences": 0.222,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": false,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 8,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 108.3
+    },
+    {
+      "scenario_id": "G13_hardship_hinglish_callback_close",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "closed_by_agent": true
+      },
+      "outcome_checks": {
+        "outcome": true,
+        "verified": true,
+        "escalate_to_human": true,
+        "payment_link_sent": true,
+        "promise_to_pay_date": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 8,
+        "words_median": 26.5,
+        "words_max": 41,
+        "share_over_2_sentences": 0.25,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": null,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 7,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 22.9
+    }
+  ]
+}

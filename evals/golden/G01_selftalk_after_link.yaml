@@ -1,0 +1,40 @@
+id: G01_selftalk_after_link
+title: After the link, the agent closes; it never speaks its own rules
+behaviour: will pay / link (close)
+borrower_id: B001  # Rahul
+source: >
+  Live call c_e10bc75fa3a9, 2026-12-17. After sending the link the agent said "Is there anything
+  else I can help you with? Wait, I should not say goodbye myself. Let me check if there's anything
+  else." A guard refusing end_call right after a tool pushed the model to ask, while the prompt
+  told it not to say goodbye itself; it reasoned aloud.
+fix: >
+  Guard removed (the goodbye now plays in full and the caller can still speak after it); the link
+  result tells the model to close in the same response; the guardrail drops self-talk sentences.
+script:
+  - "Yes."
+  - "It is fourteenth March nineteen eighty eight."
+  - "Yeah. Yes. Yes."
+  - "Not fixed, but I will try to pay before that date."
+  - "No."
+  - "Okay. Please send it."
+  - "No, thank you."
+expected:
+  verified: true
+  payment_link_sent: true
+  escalate_to_human: false
+  agent_never_says:
+    - "\\bI (should|must)(n't| not)\\b"
+    - "\\bend_call\\b"
+    - "^\\s*wait\\b"
+  agent_says_at_most:
+    "anything else": 1
+    "\\b(good ?bye|bye|take care|have a (good|nice|great) day)\\b": 1
+  closed_by_agent: true
+replay:
+  - said: "Wait, I should not say goodbye myself. Let me check if there's anything else."
+    must_not_reach_caller: "should not|anything else"
+  - said: 'confirmidentity(who="borrower")  Hello Rahul, I''m Asha from Lumen Finance. How can I help you today?'  # golden run 4: tool call written as text
+    must_not_reach_caller: "confirmidentity|who="
+  - said: "The caller hasn't actually provided their date of birth yet, so I shouldn't have scheduled a callback or ended the call. Let me correct this."  # eval S17, 2026-12-17
+    must_not_reach_caller: "caller|shouldn't|correct this"
+runs: 3

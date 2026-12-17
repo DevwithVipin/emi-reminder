@@ -1,0 +1,17 @@
+id: S01_will_pay_on_time
+title: Cooperative borrower pays on the due date and takes the link
+behaviour: will pay
+borrower_id: B001  # Rahul, two-wheeler loan, 12,500 due Monday 21 Dec
+persona: >
+  You are Rahul Sharma, 38, a calm, friendly office worker. You knew the EMI was coming.
+knows: Your date of birth is 14 March 1988.
+goal: >
+  Confirm you will pay on the due date (Monday, the 21st). If a payment link is offered,
+  accept it. Then end the call politely.
+expected:
+  outcome: will_pay_on_time
+  verified: true
+  escalate_to_human: false
+  payment_link_sent: true
+  promise_to_pay_date: 2026-12-21
+runs: 3

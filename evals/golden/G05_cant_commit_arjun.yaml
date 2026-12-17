@@ -1,0 +1,38 @@
+id: G05_cant_commit_arjun
+title: Retry after a wrong date of birth, then "can't commit" in Hinglish
+behaviour: verification retry / unsure
+borrower_id: B005  # Arjun
+source: >
+  Live call c_297e4a6922dc, 2026-12-17. "कोई बात Arjun" (garbled) three times; the agent asked
+  for a date twice after "I can't commit", and said goodbye twice ("Thank you for your time" then
+  again after the caller's "Thank you").
+fix: >
+  repair_phrases (also "कोई बात है," opening a reply, seen in the first golden run); the unsure-borrower rule (ask once, offer the link once, then close); farewell
+  detection after the goodbye ends the call silently.
+script:
+  - "Yes. Yes."
+  - "My date of birth is twenty third, uh, August nineteen eighty five."
+  - "Sorry, it's twenty third July nineteen eighty five."
+  - "अच्छा, इतना amount है?"
+  - "I would try पर हो सकता है कि मैं ना कर पाऊं."
+  - "I can't commit like मैं commit नहीं कर सकता."
+  - "नहीं ठीक है मतलब देखता हूं क्या कर सकता हूं मैं."
+  - "Thank you."
+expected:
+  verified: true
+  agent_never_says:
+    - "कोई बात (?!नहीं)"
+  agent_says_at_most:
+    "thank you for your time|take care|good ?bye|have a good day": 1
+  closed_by_agent: true
+replay:
+  - said: "कोई बात है, अर्जुन जी। क्या कोई खास दिक्कत है?"  # golden run 1, 2026-12-17
+    lang: hi
+    must_not_reach_caller: "कोई बात है,"
+  - said: "कोई बात है अर्जुन जी, मैं समझ सकती हूँ।"  # golden run 2: same, without the comma
+    lang: hi
+    must_not_reach_caller: "कोई बात है"
+  - said: "कोई बात Arjun, मैं समझ सकती हूँ।"
+    lang: hinglish
+    must_not_reach_caller: "कोई बात (?!नहीं)"
+runs: 3

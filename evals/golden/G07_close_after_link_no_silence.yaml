@@ -1,0 +1,25 @@
+id: G07_close_after_link_no_silence
+title: Pays today and takes the link; the agent says goodbye, not "are you still there?"
+behaviour: will pay (close)
+borrower_id: B005  # Arjun
+source: >
+  Live call c_c12f4536d57f, 2026-12-17. After the link the agent asked "anything else?"; the
+  caller had nothing more and stayed silent, so the call ended on "are you still there?" and
+  "I'm not able to hear you" with end_reason no_response, on a call that was a success.
+fix: >
+  First golden run (2026-12-17): the caller said the date of birth before being asked, and
+  verify_identity refused it as "not answered", so the call never verified. Now an answer that
+  contains a date counts even if it came before the question. The agent closes with a goodbye as soon as the link is sent and nothing else is open.
+script:
+  - "Yeah. Hello."
+  - "Yeah, it is twenty third July nineteen eighty five."
+  - "Yeah."
+  - "maybe by today itself."
+  - "Yes. Sure."
+expected:
+  verified: true
+  payment_link_sent: true
+  agent_never_says:
+    - "still there|not able to hear"
+  closed_by_agent: true
+runs: 3

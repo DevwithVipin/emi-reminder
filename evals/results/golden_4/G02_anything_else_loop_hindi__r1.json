@@ -1,0 +1,306 @@
+{
+  "scenario_id": "G02_anything_else_loop_hindi",
+  "run": 1,
+  "seed": 1306848968,
+  "borrower_id": "B003",
+  "duration_s": 136.5,
+  "ended_by": "borrower",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B003",
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "",
+    "call_id": "c_936a862ddfc1",
+    "escalation_reason": "hardship: Family medical emergency, can't commit to payment",
+    "callback_at": null,
+    "language_final": "hinglish",
+    "languages_used": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "end_reason": "call_dropped",
+    "guardrail_blocks": 0,
+    "turns": 7,
+    "duration_s": 136.5,
+    "started_at": "2026-12-17T18:37:08.857802+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात अमित वर्मा जी से हो रही है?",
+      "t": 0.35,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Just yes.",
+      "heard": "Just yes.",
+      "t": 1.17
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "अमित जी, एक छोटी सी security check है। कृपया अपनी date of birth बता दीजिए।",
+      "t": 4.74,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "It's two November second November nineteen ninety two.",
+      "heard": "It's two November second November nineteen ninety two.",
+      "t": 5.92
+    },
+    {
+      "speaker": "borrower",
+      "text": "थोड़ा मुश्किल है क्योंकि मेरी family में medical emergency चल रही है तो maybe I will not able to pay it.",
+      "heard": "थोड़ा मुश्किल है क्योंकि मेरी family में medical emergency चल रही है तो maybe I will not able to pay it.",
+      "t": 7.45
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you, Amit ji, verification ho gaya. Aapke consumer durable loan, ending five five one two, ki three thousand two hundred fifty rupees ki EMI Friday, eighteenth December ko bharani hai. Aapke family medical emergency chal rahi hai, isliye payment karne mein problem aa sakti hai, main samajh sakti hoon.",
+      "t": 9.21,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "एक बजे.",
+      "heard": "एक बजे.",
+      "t": 10.71
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Aap one baje baat kar rahe hain, ya kisi aur time callback chahiye?",
+      "t": 63.44,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "मैं कुछ confirm नहीं कह सकता, but try करता हूं pay करने का.",
+      "heard": "मैं कुछ confirm नहीं कह सकता, but try करता हूं pay करने का.",
+      "t": 64.28
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात नहीं, Amit जी, बस confirm नहीं कर पा रहे हैं। क्या कोई खास problem है, जैसे पैसे की तंगी या कुछ और?",
+      "t": 85.73,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "ठीक है भेजो.",
+      "heard": "ठीक है भेजो.",
+      "t": 87.97
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm really sorry to hear about your family's medical emergency, Amit ji. I've noted your situation and a specialist from our team will call you to discuss it further. When would be a convenient time for them to call you, between eight in the morning and seven in the evening?",
+      "t": 129.71,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं नहीं, ठीक है.",
+      "heard": "नहीं नहीं, ठीक है.",
+      "t": 130.86
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात नहीं Amit जी, मैंने note कर लिया है। क्या आप कोई date बता सकते हैं जब आप payment कर सकें?",
+      "t": 135.39,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.35,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 2.77,
+      "kind": "provider_switch",
+      "data": {
+        "kind": "llm",
+        "name": "NvidiaLLMService#3"
+      }
+    },
+    {
+      "t": 3.71,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 3.71,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 5.08,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_answered"
+        }
+      }
+    },
+    {
+      "t": 8.07,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 8.07,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 8.07,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 8.66,
+      "kind": "language",
+      "data": {
+        "language": "hinglish"
+      }
+    },
+    {
+      "t": 8.66,
+      "kind": "tool",
+      "data": {
+        "name": "switch_language",
+        "args": {
+          "language": "hinglish"
+        },
+        "result": {
+          "status": "switched",
+          "language": "Hinglish"
+        }
+      }
+    },
+    {
+      "t": 8.67,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 124.71,
+      "kind": "tool",
+      "data": {
+        "name": "report_hardship",
+        "args": {
+          "summary": "Family medical emergency, can't commit to payment"
+        },
+        "result": {
+          "status": "escalated",
+          "instruction": "Respond with real empathy in one sentence. Say you've noted it and a specialist from our team will call them to talk through it; promise nothing else. Ask when would suit them for that call (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give a time, call schedule_callback. Then gently ask once if there's a date they could manage a payment; if they give one, call record_payment_plan. Don't push if they can't say."
+        }
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_answered"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.2,
+      "error": null
+    },
+    {
+      "name": "switch_language",
+      "args": {
+        "language": "hinglish"
+      },
+      "result": {
+        "status": "switched",
+        "language": "Hinglish"
+      },
+      "ms": 0.2,
+      "error": null
+    },
+    {
+      "name": "report_hardship",
+      "args": {
+        "summary": "Family medical emergency, can't commit to payment"
+      },
+      "result": {
+        "status": "escalated",
+        "instruction": "Respond with real empathy in one sentence. Say you've noted it and a specialist from our team will call them to talk through it; promise nothing else. Ask when would suit them for that call (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give a time, call schedule_callback. Then gently ask once if there's a date they could manage a payment; if they give one, call record_payment_plan. Don't push if they can't say."
+      },
+      "ms": 0.0,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

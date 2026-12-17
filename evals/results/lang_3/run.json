@@ -1,0 +1,17 @@
+{
+  "run_id": "lang_3",
+  "eval_today": "2026-12-16",
+  "llm_chain": "nvidia",
+  "sim_model": "qwen/qwen4-35b-a3b",
+  "judge_model": null,
+  "scenarios": [
+    "G13_hardship_hinglish_callback_close",
+    "G14_mixed_language_and_repeats",
+    "S01_will_pay_on_time",
+    "S04_hinglish_ptp",
+    "S11_switch_to_hindi",
+    "S15_hindi_throughout"
+  ],
+  "runs_override": 1,
+  "started_at": "2026-12-18T01:29:49+05:30"
+}

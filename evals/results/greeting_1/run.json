@@ -1,0 +1,15 @@
+{
+  "run_id": "greeting_1",
+  "eval_today": "2026-12-16",
+  "llm_chain": "nvidia",
+  "sim_model": "qwen/qwen4-35b-a3b",
+  "judge_model": null,
+  "scenarios": [
+    "G01_selftalk_after_link",
+    "G10_yes_to_either_or_and_no_goodbye",
+    "S08_wrong_number",
+    "S09_family_member"
+  ],
+  "runs_override": 1,
+  "started_at": "2026-12-17T19:35:05+05:30"
+}

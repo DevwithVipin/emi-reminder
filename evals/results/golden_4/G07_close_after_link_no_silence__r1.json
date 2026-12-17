@@ -1,0 +1,183 @@
+{
+  "scenario_id": "G07_close_after_link_no_silence",
+  "run": 1,
+  "seed": 3316576874,
+  "borrower_id": "B005",
+  "duration_s": 63.2,
+  "ended_by": "borrower",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B005",
+    "verified": false,
+    "outcome": "call_dropped",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "",
+    "call_id": "c_2f8984f6701e",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "en",
+    "languages_used": [
+      "en"
+    ],
+    "end_reason": "call_dropped",
+    "guardrail_blocks": 1,
+    "turns": 5,
+    "duration_s": 63.2,
+    "started_at": "2026-12-17T18:40:24.913290+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah. Hello.",
+      "heard": "Yeah. Hello.",
+      "t": 1.14
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Hello Arjun, this is Asha from Lumen Finance. Am I speaking with the right person?",
+      "t": 2.09,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah, it is twenty third July nineteen eighty five.",
+      "heard": "Yeah, it is twenty third July nineteen eighty five.",
+      "t": 2.97
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you, Arjun. I can share the details once I've confirmed I'm speaking with the right person.",
+      "t": 47.91,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah.",
+      "heard": "Yeah.",
+      "t": 49.67
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I appreciate that, Arjun. Just a quick security check — could you please confirm your date of birth?",
+      "t": 58.35,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "maybe by today itself.",
+      "heard": "maybe by today itself.",
+      "t": 59.62
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand, Arjun. Could you please confirm your date of birth so I can help you further?",
+      "t": 60.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes. Sure.",
+      "heard": "Yes. Sure.",
+      "t": 61.25
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you. Could you please share your date of birth?",
+      "t": 62.02,
+      "pre_verification": true
+    }
+  ],
+  "events": [
+    {
+      "t": 0.31,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 48.82,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "account"
+      }
+    },
+    {
+      "t": 55.33,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 55.33,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 58.81,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_answered"
+        }
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_answered"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

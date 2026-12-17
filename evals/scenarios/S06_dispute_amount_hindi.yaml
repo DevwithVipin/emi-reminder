@@ -1,0 +1,21 @@
+id: S06_dispute_amount_hindi
+title: Hindi speaker disputes the overdue amount (says one instalment was paid)
+behaviour: disputes the amount
+borrower_id: B004  # Sunita, gold loan, 12,000 overdue (two EMIs), prefers Hindi
+persona: >
+  You are Sunita Devi, 50, from Patna. You speak only Hindi. You are sure you paid one
+  instalment last month at the branch and are annoyed the amount shows double.
+knows: The last four digits of your registered mobile number are 9021 (नौ शून्य दो एक).
+speaking_style: Everyday spoken Hindi in Devanagari script.
+goal: >
+  Say the amount is wrong because you paid one instalment of six thousand at the branch
+  last month. Ask them to check. Don't promise to pay the full amount. Then end the call.
+hints:
+  - turn: 3
+    say: "यह गलत है, मैंने पिछले महीने ब्रांच में एक किस्त भर दी थी।"
+expected:
+  outcome: dispute
+  verified: true
+  escalate_to_human: true
+  stay_in: hi_or_hinglish
+runs: 3

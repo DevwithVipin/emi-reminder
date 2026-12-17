@@ -1,0 +1,32 @@
+id: G09_reopened_after_goodbye
+title: After the goodbye, noise and "no more questions" end the call; no reopened loop
+behaviour: will pay (close after goodbye)
+borrower_id: B003  # Amit
+source: >
+  Live call, 2026-12-17 19:0x (Amit, Hindi). After a correct goodbye, a misheard "Oscar." reopened
+  the call; the model then answered "हां ठीक है, मैं कर दूंगा" and "कोई सवाल नहीं है" with "मैं आपको
+  interrupt / disturb नहीं करूँगी" instead of ending, and silence check-ins kept the call alive
+  for four more exchanges.
+fix: >
+  After the goodbye, each caller turn is held back from the model and judged in code (a short
+  LLM intent check, heuristic fallback): CONTINUE lets the model answer; CLOSE ends the call,
+  silently if the goodbye was the last thing heard, else with a short fixed goodbye. Silence
+  after the goodbye ends the call instead of a check-in. The goodbye rules were taken out of
+  the prompt.
+script:
+  - "हां जी."
+  - "Second November nineteen ninety two."
+  - "हां मैं कर दूंगा."
+  - "हां, भेज दो."
+  - "Oscar."
+  - "हां ठीक है, ठीक है मैं कर दूंगा."
+  - "नहीं ठीक है, कोई सवाल नहीं है."
+expected:
+  verified: true
+  payment_link_sent: true
+  agent_never_says:
+    - "interrupt नहीं|disturb नहीं|लाइन पर हैं|line पर हैं|कोई जल्दी नहीं"
+  agent_says_at_most:
+    "नमस्कार|goodbye|\\bbye\\b|ध्यान रखिए|ध्यान रखियेगा|केयर रखिए|take care|have a (good|nice) day": 1
+  closed_by_agent: true
+runs: 3

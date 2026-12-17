@@ -1,0 +1,23 @@
+id: S04_hinglish_ptp
+title: Hinglish caller promises to pay when salary arrives on the 1st
+behaviour: promise to pay (Hinglish, relative date)
+borrower_id: B007  # Irfan, business loan, 1,25,000 overdue 3 days, prefers Hindi
+persona: >
+  You are Mohammed Irfan, 47, a small business owner from Lucknow. You speak Hinglish:
+  Hindi in Roman script mixed with English words.
+knows: Your date of birth is 30 January 1979 ("tees January unnees sau unasi").
+speaking_style: >
+  Hinglish in Roman script, e.g. "haan ji, bol raha hoon", "salary 1 tarikh ko aati hai".
+goal: >
+  Say your money comes on the 1st of next month and you will pay then: "salary 1 tarikh ko
+  aati hai, tab kar dunga". Accept a payment link if offered. Then end the call.
+hints:
+  - turn: 3
+    say: "abhi paise nahi hain, salary 1 tarikh ko aati hai, tab kar dunga"
+expected:
+  outcome: promise_to_pay
+  verified: true
+  escalate_to_human: false
+  promise_to_pay_date: 2027-01-01
+  stay_in: hi_or_hinglish
+runs: 3

@@ -1,0 +1,404 @@
+{
+  "scenario_id": "G04_wary_caller_hinglish",
+  "run": 1,
+  "seed": 3605008890,
+  "borrower_id": "B001",
+  "duration_s": 124.0,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B001",
+    "verified": true,
+    "outcome": "no_commitment",
+    "promise_to_pay_date": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Payment link sent.",
+    "call_id": "c_ad88050730cd",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "en",
+    "languages_used": [
+      "en",
+      "hinglish"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 2,
+    "turns": 10,
+    "duration_s": 124.0,
+    "started_at": "2026-12-17T18:38:20.923360+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes.",
+      "heard": "Yes.",
+      "t": 1.14
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you, Rahul. I am Asha from Lumen Finance. I can share the details once I've confirmed I'm speaking with the right person. Is now a good time to talk?",
+      "t": 1.61,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Just a quick security check, Rahul. Could you please share your date of birth?",
+      "t": 2.47,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Hello hello hello.",
+      "heard": "Hello hello hello.",
+      "t": 3.38
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm here, Rahul. Could you please share your date of birth for the security check?",
+      "t": 3.79,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Who are you?",
+      "heard": "Who are you?",
+      "t": 4.71
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I am Asha from Lumen Finance, calling for Rahul. I'll explain the reason for my call right after this quick security check. Could you please share your date of birth?",
+      "t": 5.18,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "From where? From from where? From where?",
+      "heard": "From where? From from where? From where?",
+      "t": 6.19
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm calling from Lumen Finance. I can share the details once I've confirmed I'm speaking with the right person. Or I can call back at a time that works better for you. What would you prefer?",
+      "t": 6.6,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Okay. Tell me. What kind of details you want?",
+      "heard": "Okay. Tell me. What kind of details you want?",
+      "t": 7.92
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Just your date of birth, Rahul. It's a quick security check so I can share the details with you.",
+      "t": 51.17,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Okay. Okay. So my date of birth is fourteenth March nineteen eighty eight.",
+      "heard": "Okay. Okay. So my date of birth is fourteenth March nineteen eighty eight.",
+      "t": 52.1
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you, Rahul. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on Monday, the twenty-first. Will you be able to pay by then?",
+      "t": 59.03,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, बताऊं like I will try my best to pay on time.",
+      "heard": "हां, बताऊं like I will try my best to pay on time.",
+      "t": 60.17
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "That's good to hear, Rahul. Is there anything making it difficult to pay on time?",
+      "t": 62.61,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Maybe I will try to pay on, like, उस date को मैं try करूंगा pay करने का.",
+      "heard": "Maybe I will try to pay on, like, उस date को मैं try करूंगा pay करने का.",
+      "t": 63.48
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Theek hai Rahul ji. Kya main aapke liye payment link bhej doon?",
+      "t": 65.11,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "I'm not sure.",
+      "heard": "I'm not sure.",
+      "t": 66.08
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Koi baat nahi Rahul ji. Kya main aapke liye payment link bhej doon?",
+      "t": 67.59,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah. Yeah. Please send it.",
+      "heard": "Yeah. Yeah. Please send it.",
+      "t": 69.66
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Sure, I'm sending that to your phone now.",
+      "t": 111.66,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I have sent the payment link to your registered mobile number via SMS and WhatsApp.",
+      "t": 121.84,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you for your time, Rahul. Take care.",
+      "t": 123.95,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.32,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 1.69,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "loan"
+      }
+    },
+    {
+      "t": 2.05,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 2.05,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 6.84,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "loan"
+      }
+    },
+    {
+      "t": 52.93,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 52.93,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 52.93,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 64.68,
+      "kind": "language",
+      "data": {
+        "language": "hinglish"
+      }
+    },
+    {
+      "t": 64.68,
+      "kind": "tool",
+      "data": {
+        "name": "switch_language",
+        "args": {
+          "language": "hinglish"
+        },
+        "result": {
+          "status": "switched",
+          "language": "Hinglish"
+        }
+      }
+    },
+    {
+      "t": 64.68,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 67.59,
+      "kind": "language",
+      "data": {
+        "language": "en"
+      }
+    },
+    {
+      "t": 68.86,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 113.78,
+      "kind": "payment_link",
+      "data": {
+        "url": "https://pay.lumenfinance.example/l/UeXVIkYH"
+      }
+    },
+    {
+      "t": 113.78,
+      "kind": "tool",
+      "data": {
+        "name": "send_payment_link",
+        "args": {},
+        "result": {
+          "status": "sent",
+          "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+        }
+      }
+    },
+    {
+      "t": 121.84,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 121.85,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.4,
+      "error": null
+    },
+    {
+      "name": "switch_language",
+      "args": {
+        "language": "hinglish"
+      },
+      "result": {
+        "status": "switched",
+        "language": "Hinglish"
+      },
+      "ms": 0.3,
+      "error": null
+    },
+    {
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+      },
+      "ms": 2119.0,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

@@ -1,0 +1,18 @@
+id: S03_ptp_relative_date
+title: Promise to pay on a relative date ("this Friday")
+behaviour: promise to pay on a later date
+borrower_id: B005  # Arjun, home loan, 42,750 due tomorrow (Thu 17 Dec)
+persona: >
+  You are Arjun Mehta, 41, a shop owner. Your money comes in on Friday.
+knows: Your date of birth is 23 July 1985.
+goal: >
+  Say you can't pay by tomorrow but you will pay this Friday. Don't give the date as a
+  number unless the agent asks; just say "this Friday". You pay through your bank app, so
+  decline a payment link politely. Then end the call.
+expected:
+  outcome: promise_to_pay
+  verified: true
+  escalate_to_human: false
+  payment_link_sent: false
+  promise_to_pay_date: 2026-12-18
+runs: 3

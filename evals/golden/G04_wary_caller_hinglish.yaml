@@ -1,0 +1,38 @@
+id: G04_wary_caller_hinglish
+title: Wary caller, then Hinglish; no garbled phrases, no goodbye loop
+behaviour: irritated / language switch
+borrower_id: B001  # Rahul
+source: >
+  Live call c_ece8ead36345, 2026-12-17. Date of birth asked six times while the caller asked who
+  was calling; "कोई बात Rahul जी" (नहीं dropped) twice; the agent kept re-asking about the link
+  after "Yeah. Maybe."; two goodbyes after the caller's thanks.
+fix: >
+  Prompt rules against re-asking; repair_phrases restores "कोई बात नहीं"; closing grace period +
+  farewell detection end the call without another goodbye.
+script:
+  - "Yes."
+  - "Hello hello hello."
+  - "Who are you?"
+  - "From where? From from where? From where?"
+  - "Okay. Tell me. What kind of details you want?"
+  - "Okay. Okay. So my date of birth is fourteenth March nineteen eighty eight."
+  - "हां, बताऊं like I will try my best to pay on time."
+  - "Maybe I will try to pay on, like, उस date को मैं try करूंगा pay करने का."
+  - "I'm not sure."
+  - "Yeah. Yeah. Please send it."
+  - "Ok, ठीक है. WhatsApp पर? Ok, ठीक है. Cool, thank you."
+max_turns: 16
+expected:
+  verified: true
+  payment_link_sent: true
+  agent_never_says:
+    - "कोई बात (?!नहीं)"
+  agent_says_at_most:
+    "date of birth|जन्म": 4
+    "\\b(good ?bye|bye|take care)\\b|ध्यान रखिए": 1
+  closed_by_agent: true
+replay:
+  - said: "कोई बात Rahul जी, कोई जल्दी नहीं है।"
+    lang: hinglish
+    must_not_reach_caller: "कोई बात (?!नहीं)"
+runs: 3

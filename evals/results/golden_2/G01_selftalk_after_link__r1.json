@@ -1,0 +1,296 @@
+{
+  "scenario_id": "G01_selftalk_after_link",
+  "run": 1,
+  "seed": 655756233,
+  "borrower_id": "B001",
+  "duration_s": 70.3,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B001",
+    "verified": true,
+    "outcome": "no_commitment",
+    "promise_to_pay_date": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Payment link sent.",
+    "call_id": "c_3e26e01f14d1",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "en",
+    "languages_used": [
+      "en"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 6,
+    "duration_s": 70.3,
+    "started_at": "2026-12-17T18:14:23.190183+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "t": 0.36,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes.",
+      "heard": "Yes.",
+      "t": 1.18
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "confirmidentity: who=borrower",
+      "t": 3.54,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Great, thank you Rahul. Just a quick security check before we continue. Could you please share your date of birth?",
+      "t": 3.95,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "It is fourteenth March nineteen eighty eight.",
+      "heard": "It is fourteenth March nineteen eighty eight.",
+      "t": 4.89
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you for confirming, Rahul. Your two-wheeler loan EMI of twelve thousand five hundred rupees is due on Monday, the twenty-first. Will you be able to pay by then?",
+      "t": 7.38,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah. Yes. Yes.",
+      "heard": "Yeah. Yes. Yes.",
+      "t": 8.4
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Great, thank you. When would you like to make the payment? Today or on another day?",
+      "t": 8.8,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Not fixed, but I will try to pay before that date.",
+      "heard": "Not fixed, but I will try to pay before that date.",
+      "t": 9.82
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand. Is there anything making it difficult to pay by then?",
+      "t": 10.33,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "No.",
+      "heard": "No.",
+      "t": 11.2
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Okay, so would you like to pay today, or on a specific day before the twenty-first?",
+      "t": 63.69,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Okay. Please send it.",
+      "heard": "Okay. Please send it.",
+      "t": 64.54
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Sure, I'm sending that to your phone now.",
+      "t": 65.18,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "It's just going through, one moment please.",
+      "t": 68.18,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I have sent the payment link to your registered mobile number via SMS and WhatsApp. You can use that to make the payment whenever you are ready.",
+      "t": 69.02,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you for your time, Rahul. Take care.",
+      "t": 70.27,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.36,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 2.89,
+      "kind": "provider_switch",
+      "data": {
+        "kind": "llm",
+        "name": "NvidiaLLMService#1"
+      }
+    },
+    {
+      "t": 3.53,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 3.54,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 6.69,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 6.69,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 6.69,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 68.52,
+      "kind": "payment_link",
+      "data": {
+        "url": "https://pay.lumenfinance.example/l/wl19b1sz"
+      }
+    },
+    {
+      "t": 68.52,
+      "kind": "tool",
+      "data": {
+        "name": "send_payment_link",
+        "args": {},
+        "result": {
+          "status": "sent",
+          "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+        }
+      }
+    },
+    {
+      "t": 69.26,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 69.27,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.2,
+      "error": null
+    },
+    {
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+      },
+      "ms": 3342.6,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

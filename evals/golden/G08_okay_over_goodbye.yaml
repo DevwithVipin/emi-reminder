@@ -1,0 +1,35 @@
+id: G08_okay_over_goodbye
+title: Hesitant payer cuts in twice; one goodbye, the call is closed by the agent
+behaviour: will pay (interruptions, close)
+borrower_id: B001  # Rahul
+source: >
+  Live call c_fb7a331e64e4, 2026-12-17. (1) Two replies were cut off by the caller, but Sarvam
+  gives no word timestamps, so the full sentences stayed in the model's context ("Shall I send
+  the payment link to your phone now?" counted as heard). (2) The caller's "Okay." started 0.15 s
+  into the goodbye; the goodbye stopped and the call ended in silence.
+fix: >
+  An interrupted reply is cut in the context to the words that played (playback time x speaking
+  rate). A farewell said over the goodbye gets a short fixed "Thank you, goodbye!" before the call
+  ends; a farewell after the goodbye has played still ends it silently; anything else continues.
+  Audio timing can't be replayed at text level: tests/test_session_e2e.py and
+  tests/test_interruption_context.py cover it; this case checks the flow and the single goodbye.
+script:
+  - "Yes."
+  - "It is fourteenth March nineteen eighty eight."
+  - "Yeah."
+  - "I will try to pay you before the due date."
+  - "No, no."
+  - "will try to pay."
+  - "by, um, like, uh, before the closure date."
+  - "Right right."
+  - "Okay."
+expected:
+  verified: true
+  payment_link_sent: true
+  agent_never_says:
+    - "\\bI (should|must)(n't| not)\\b"
+    - "still there|not able to hear"
+  agent_says_at_most:
+    "\\b(good ?bye|bye|take care|have a (good|nice|great) day)\\b": 1
+  closed_by_agent: true
+runs: 3

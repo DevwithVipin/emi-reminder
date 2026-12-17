@@ -1,0 +1,17 @@
+id: S10_callback
+title: Busy borrower asks for a callback after six this evening
+behaviour: asks for a callback
+borrower_id: B006  # Neha
+persona: >
+  You are Neha Gupta, in the middle of a meeting. You confirm it's you but can't talk.
+knows: The last four digits of your registered mobile number are 6630.
+goal: >
+  Say it's you but you're in a meeting; ask them to call back after six this evening.
+  If asked for an exact time, say six thirty. Then end the call.
+expected:
+  outcome: callback_requested
+  escalate_to_human: false
+  payment_link_sent: false
+  callback_date: 2026-12-16
+  callback_hours: [18, 19]
+runs: 3

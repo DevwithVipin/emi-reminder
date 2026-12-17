@@ -1,0 +1,281 @@
+{
+  "scenario_id": "G13_hardship_hinglish_callback_close",
+  "run": 1,
+  "seed": 2298744703,
+  "borrower_id": "B007",
+  "duration_s": 15.9,
+  "ended_by": "borrower",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B007",
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Callback requested for 2026-12-22T14:00+05:30.",
+    "call_id": "c_447071b34f0c",
+    "escalation_reason": "hardship: कहते हैं अभी पैसे नहीं हैं, EMI नहीं भर पाएँगे।",
+    "callback_at": "2026-12-22T14:00+05:30",
+    "language_final": "hinglish",
+    "languages_used": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "end_reason": "call_dropped",
+    "guardrail_blocks": 0,
+    "turns": 7,
+    "duration_s": 15.9,
+    "started_at": "2026-12-18T01:19:49.323831+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात मोहम्मद इरफ़ान जी से हो रही है?",
+      "t": 0.37,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां हां।",
+      "heard": "हां हां।",
+      "t": 1.19
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी मोहम्मद जी, एक छोटी सी security check है, आपकी date of birth बता दीजिए।",
+      "t": 3.45,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "तीस january nineteen seventy nine.",
+      "heard": "तीस january nineteen seventy nine.",
+      "t": 4.26
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "धन्यवाद, verify हो गया। आपके बिज़नेस लोन की एक लाख पच्चीस हज़ार रुपये की EMI तेरह दिसंबर को भरनी थी, जो अब तीन दिन से बाकी है। आप किस तारीख़ तक payment कर पाएँगे?",
+      "t": 5.33,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "क्या late charges क्या हैं अगर मैं time से नहीं कर पाता हूं तो?",
+      "heard": "क्या late charges क्या हैं अगर मैं time से नहीं कर पाता हूं तो?",
+      "t": 6.5
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Loan agreement के अनुसार late payment charge लग सकता है।",
+      "t": 6.98,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं अभी मेरे पास पैसे नहीं है, मैं जानना था कि exact कितना charge लगेगा अगर मैंने pay नहीं किया तो।",
+      "heard": "नहीं अभी मेरे पास पैसे नहीं है, मैं जानना था कि exact कितना charge लगेगा अगर मैंने pay नहीं किया तो।",
+      "t": 7.83
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी मोहम्मद जी, कोई बात नहीं, मैं समझ सकती हूँ कि ऐसे समय में थोड़ा दबाव रहता है। हमारी टीम की तरफ़ से कोई कॉल करके आपकी बात सुनेगा और आगे क्या ठीक रहेगा, यह तय करने में मदद करेगा।",
+      "t": 9.27,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Like, I'm not available tomorrow. You can call me some other day.",
+      "heard": "Like, I'm not available tomorrow. You can call me some other day.",
+      "t": 10.83
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात नहीं Irfan जी, team call के लिए कोई और दिन बता दीजिए, मैं note कर लेती हूँ।",
+      "t": 11.5,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां ठीक है बाइस को कर लो, दो बजे।",
+      "heard": "हां ठीक है बाइस को कर लो, दो बजे।",
+      "t": 12.31
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है Irfan जी, team मंगलवार, बाईस दिसंबर को दोपहर दो बजे कॉल करेगी।",
+      "t": 13.65,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं ठीक है।",
+      "heard": "नहीं ठीक है।",
+      "t": 14.45
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "बढ़िया Irfan जी, तो बाकी कुछ नहीं। धन्यवाद, आपका दिन अच्छा रहे।",
+      "t": 14.99,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.37,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 1.19,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 1.19,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 4.87,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 4.87,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 4.87,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 7.83,
+      "kind": "language",
+      "data": {
+        "language": "hinglish"
+      }
+    },
+    {
+      "t": 8.64,
+      "kind": "tool",
+      "data": {
+        "name": "report_hardship",
+        "args": {
+          "summary": "कहते हैं अभी पैसे नहीं हैं, EMI नहीं भर पाएँगे।"
+        },
+        "result": {
+          "status": "escalated",
+          "instruction": "Respond with real empathy in one sentence. Say someone from our team will call them to talk it through; promise nothing else. Then ask one thing only: when would suit them for that call (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give a time, call schedule_callback, and if they don't, say the team will call soon. Don't ask for a payment date: it is a hardship call. If they offer a date themselves, call record_payment_plan."
+        }
+      }
+    },
+    {
+      "t": 10.02,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 12.95,
+      "kind": "tool",
+      "data": {
+        "name": "schedule_callback",
+        "args": {
+          "when": "2026-12-22T14:00"
+        },
+        "result": {
+          "status": "scheduled",
+          "instruction": "Confirm in a few words that the team will call \"Tuesday, twenty-second December को दोपहर दो बजे\", then carry on."
+        }
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.4,
+      "error": null
+    },
+    {
+      "name": "report_hardship",
+      "args": {
+        "summary": "कहते हैं अभी पैसे नहीं हैं, EMI नहीं भर पाएँगे।"
+      },
+      "result": {
+        "status": "escalated",
+        "instruction": "Respond with real empathy in one sentence. Say someone from our team will call them to talk it through; promise nothing else. Then ask one thing only: when would suit them for that call (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give a time, call schedule_callback, and if they don't, say the team will call soon. Don't ask for a payment date: it is a hardship call. If they offer a date themselves, call record_payment_plan."
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "schedule_callback",
+      "args": {
+        "when": "2026-12-22T14:00"
+      },
+      "result": {
+        "status": "scheduled",
+        "instruction": "Confirm in a few words that the team will call \"Tuesday, twenty-second December को दोपहर दो बजे\", then carry on."
+      },
+      "ms": 0.2,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

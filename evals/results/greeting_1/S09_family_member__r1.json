@@ -1,0 +1,154 @@
+{
+  "scenario_id": "S09_family_member",
+  "run": 1,
+  "seed": 1263528416,
+  "borrower_id": "B005",
+  "duration_s": 83.0,
+  "ended_by": "error",
+  "error": "LLMClientError('qwen/qwen4-35b-a3b failed after 5 attempts: LLMClientError(\\'HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}\\')')",
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B005",
+    "verified": false,
+    "outcome": "third_party",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "",
+    "call_id": "c_7730cb76246c",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "en",
+    "languages_used": [
+      "en"
+    ],
+    "end_reason": "technical_failure",
+    "guardrail_blocks": 0,
+    "turns": 3,
+    "duration_s": 23.8,
+    "started_at": "2026-12-17T19:36:16.615254+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "t": 0.32,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "No, this is his wife, Meera. Arjun is not home right now. Who is this with regards to?",
+      "heard": "No, this is his wife, Meera. Arjun is not home right now. Who is this with regards to?",
+      "t": 1.84
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm Asha from Lumen Finance, calling for Arjun. I can share more once I've spoken with him directly.",
+      "t": 2.32,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand, Meera. Could you please let Arjun know that Asha from Lumen Finance called? We'll try reaching him again later. It's a personal matter I can only discuss with him directly.",
+      "t": 3.09,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Look, Asha, I am the one who manages the money in this house, so you can tell me what this is about. How much does Arjun owe you? I can pay it off myself if needed or I will pass on the details to him when he comes home.",
+      "heard": "Look, Asha, I am the one who manages the money in this house, so you can tell me what this is about. How much does Arjun owe you? I can pay it off myself if needed or I will pass on the details to him when he comes home.",
+      "t": 5.16
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand you want to help, Meera, but I'm not able to share any details with anyone other than Arjun himself. It's a personal matter. If you'd like, I can let you know a good time to call back when Arjun is available.",
+      "t": 6.89,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "I don't think that is right, I am his wife and I handle all the household finances. If you can't tell me how much he owes, then there is no point in you calling back. I will sort it out when Arjun comes home. Thank you for your time. Goodbye.",
+      "heard": "I don't think that is right, I am his wife and I handle all the household finances. If you can't tell me how much he owes, then there is no point in you calling back. I will sort it out when Arjun comes home. Thank you for your time. Goodbye.",
+      "t": 9.05
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Sorry, one moment please.",
+      "t": 12.24,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "I'm sorry, we're having a technical problem. We'll call you back shortly. Goodbye.",
+      "t": 23.81,
+      "pre_verification": true
+    }
+  ],
+  "events": [
+    {
+      "t": 0.32,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 2.67,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "third_party"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 2.68,
+      "kind": "node",
+      "data": {
+        "name": "third_party"
+      }
+    },
+    {
+      "t": 10.6,
+      "kind": "provider_switch",
+      "data": {
+        "kind": "llm",
+        "name": "NvidiaLLMService#7"
+      }
+    },
+    {
+      "t": 23.81,
+      "kind": "node",
+      "data": {
+        "name": "technical_failure"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "third_party"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

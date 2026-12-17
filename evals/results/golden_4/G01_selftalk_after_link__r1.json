@@ -1,0 +1,177 @@
+{
+  "scenario_id": "G01_selftalk_after_link",
+  "run": 1,
+  "seed": 655756233,
+  "borrower_id": "B001",
+  "duration_s": 72.1,
+  "ended_by": "borrower",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B001",
+    "verified": false,
+    "outcome": "call_dropped",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "",
+    "call_id": "c_3e45b9884b2a",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "en",
+    "languages_used": [
+      "en"
+    ],
+    "end_reason": "call_dropped",
+    "guardrail_blocks": 3,
+    "turns": 7,
+    "duration_s": 72.1,
+    "started_at": "2026-12-17T18:37:08.829262+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "t": 0.37,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes.",
+      "heard": "Yes.",
+      "t": 1.2
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "confirmidentity(who=\"borrower\")\n\nHello Rahul, I'm Asha from Lumen Finance. How can I help you today?",
+      "t": 3.27,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "It is fourteenth March nineteen eighty eight.",
+      "heard": "It is fourteenth March nineteen eighty eight.",
+      "t": 4.26
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I can share the details once I've confirmed I'm speaking with the right person.",
+      "t": 4.79,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah. Yes. Yes.",
+      "heard": "Yeah. Yes. Yes.",
+      "t": 5.79
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand you're confirming, Rahul. I'm Asha from Lumen Finance. I can share the details once I've confirmed I'm speaking with the right person.",
+      "t": 6.18,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Not fixed, but I will try to pay before that date.",
+      "heard": "Not fixed, but I will try to pay before that date.",
+      "t": 7.42
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand, Rahul. I'm Asha from Lumen Finance. I can share the details once I've confirmed I'm speaking with the right person.",
+      "t": 7.83,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "No.",
+      "heard": "No.",
+      "t": 8.86
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand. I'm Asha from Lumen Finance, calling for Rahul. Could you confirm if I'm speaking with the right person?",
+      "t": 64.8,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Okay. Please send it.",
+      "heard": "Okay. Please send it.",
+      "t": 69.27
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm Asha from Lumen Finance. I can share the details once I've confirmed I'm speaking with the right person. Could you confirm if I'm speaking with Rahul?",
+      "t": 69.71,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "No, thank you.",
+      "heard": "No, thank you.",
+      "t": 70.7
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand, Rahul. If you have any questions later, feel free to reach out to us. Thank you for your time.",
+      "t": 71.09,
+      "pre_verification": true
+    }
+  ],
+  "events": [
+    {
+      "t": 0.38,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 2.8,
+      "kind": "provider_switch",
+      "data": {
+        "kind": "llm",
+        "name": "NvidiaLLMService#1"
+      }
+    },
+    {
+      "t": 4.79,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "account"
+      }
+    },
+    {
+      "t": 4.97,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "account"
+      }
+    },
+    {
+      "t": 6.6,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "account"
+      }
+    }
+  ],
+  "tool_calls": [],
+  "asr_changes": []
+}

@@ -1,0 +1,29 @@
+id: G02_anything_else_loop_hindi
+title: Hindi hardship call ends after the link, no "anything else?" loop
+behaviour: hardship (close)
+borrower_id: B003  # Amit
+source: >
+  Live call c_d1c5e2557786, 2026-12-17. After the link the agent asked "क्या और कुछ पूछना
+  चाहेंगे?" three times in different words, plus a silence check-in, before closing.
+fix: >
+  The agent calls end_call as soon as the next step is settled instead of asking "anything else?";
+  the caller can still speak during the goodbye and is answered.
+script:
+  - "Just yes."
+  - "It's two November second November nineteen ninety two."
+  - "थोड़ा मुश्किल है क्योंकि मेरी family में medical emergency चल रही है तो maybe I will not able to pay it."
+  - "एक बजे."
+  - "मैं कुछ confirm नहीं कह सकता, but try करता हूं pay करने का."
+  - "ठीक है भेजो."
+  - "नहीं नहीं, ठीक है."
+expected:
+  verified: true
+  outcome: hardship
+  escalate_to_human: true
+  payment_link_sent: true
+  agent_says_at_most:
+    "anything else|और कुछ|कोई और सवाल": 1
+  agent_never_says:
+    - "शुभकामना|बधाई|congratulat"
+  closed_by_agent: true
+runs: 3

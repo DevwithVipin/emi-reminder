@@ -1,0 +1,25 @@
+id: G06_hindi_dob_words
+title: Date of birth said in Hindi words is understood
+behaviour: verification (Hindi)
+borrower_id: B003  # Amit
+source: >
+  Live call c_c1df2d7eac1e, 2026-12-17. The caller said "दो November उन्नीस सौ बानवे" three times;
+  the agent read it back as "उन्नीस सौ निन्यानवे" (1999), counted failures and ended unverified.
+fix: >
+  The year is read from the caller's Hindi words in code (spoken_year_hi) and overrides the LLM's
+  reading. The first golden run (2026-12-17) reproduced the 1999 misreading and also spoke the
+  narrator line "The user confirmed they are Amit Verma."; the guardrail now drops such lines.
+replay:
+  - said: "The user confirmed they are Amit Verma. अमित जी, एक छोटी सी security check कर लेती हूँ।"
+    lang: hinglish
+    must_not_reach_caller: "the user confirmed"
+script:
+  - "हां जी, हां जी, अमित बोल रहा हूं."
+  - "दो November उन्नीस सौ बानवे."
+  - "हां, सही है. उन्नीस सौ बानवे."
+  - "हां, payment कर दूंगा."
+  - "नहीं, बस इतना ही."
+expected:
+  verified: true
+  closed_by_agent: true
+runs: 3

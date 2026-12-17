@@ -1,0 +1,183 @@
+{
+  "scenario_id": "G07_close_after_link_no_silence",
+  "run": 1,
+  "seed": 3316576874,
+  "borrower_id": "B005",
+  "duration_s": 9.0,
+  "ended_by": "borrower",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B005",
+    "verified": false,
+    "outcome": "call_dropped",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "",
+    "call_id": "c_b64a748db102",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "en",
+    "languages_used": [
+      "en"
+    ],
+    "end_reason": "call_dropped",
+    "guardrail_blocks": 1,
+    "turns": 5,
+    "duration_s": 9.0,
+    "started_at": "2026-12-17T18:12:24.449351+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "t": 0.32,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah. Hello.",
+      "heard": "Yeah. Hello.",
+      "t": 1.14
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Hello Arjun, this is Asha from Lumen Finance. How are you doing today?",
+      "t": 1.7,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah, it is twenty third July nineteen eighty five.",
+      "heard": "Yeah, it is twenty third July nineteen eighty five.",
+      "t": 2.61
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I appreciate you sharing that, Arjun. Let me just verify that date of birth for you.",
+      "t": 3.59,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yeah.",
+      "heard": "Yeah.",
+      "t": 4.7
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you, Arjun. I can share the details once I've confirmed I'm speaking with the right person. Is now a good time to talk about it?",
+      "t": 5.07,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "maybe by today itself.",
+      "heard": "maybe by today itself.",
+      "t": 6.02
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand, Arjun. Would you like me to call you back later today, or is there a specific time that works better for you?",
+      "t": 6.44,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes. Sure.",
+      "heard": "Yes. Sure.",
+      "t": 7.45
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Great. What time should I call you back today?",
+      "t": 8.13,
+      "pre_verification": true
+    }
+  ],
+  "events": [
+    {
+      "t": 0.32,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 3.15,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 3.15,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 3.87,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_answered"
+        }
+      }
+    },
+    {
+      "t": 5.13,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "account"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_answered"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

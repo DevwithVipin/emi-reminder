@@ -1,0 +1,15 @@
+{
+  "run_id": "golden_9",
+  "eval_today": "2026-12-16",
+  "llm_chain": "nvidia",
+  "sim_model": "qwen/qwen4-35b-a3b",
+  "judge_model": null,
+  "scenarios": [
+    "G05_cant_commit_arjun",
+    "G06_hindi_dob_words",
+    "G11_relative_day_and_female_voice_hindi",
+    "G13_hardship_hinglish_callback_close"
+  ],
+  "runs_override": 1,
+  "started_at": "2026-12-18T01:05:47+05:30"
+}

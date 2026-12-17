@@ -1,0 +1,299 @@
+{
+  "scenario_id": "S04_hinglish_ptp",
+  "run": 1,
+  "seed": 2874930114,
+  "borrower_id": "B007",
+  "duration_s": 17.2,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B007",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2027-01-01",
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Plans to pay on 2027-01-01. Payment link sent.",
+    "call_id": "c_39f18e8dc7d2",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "hinglish",
+    "languages_used": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 4,
+    "duration_s": 17.2,
+    "started_at": "2026-12-18T01:36:03.341524+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात मोहम्मद इरफ़ान जी से हो रही है?",
+      "t": 0.33,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Haan ji, main hi Mohammed Irfan bol raha hoon. Kaun bol rahi aap? Kya baat hai?",
+      "heard": "Haan ji, main hi Mohammed Irfan bol raha hoon. Kaun bol rahi aap? Kya baat hai?",
+      "t": 1.96
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "मैं आशा बोल रही हूँ, Lumen Finance से। मोहम्मद जी, आपकी बात confirm हो गई तो मैं बताने दूँगी।",
+      "t": 2.47,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी मोहम्मद जी, एक छोटी सी security check है, फिर मैं पूरी बात बता दूँगी। आपकी date of birth बता दीजिए।",
+      "t": 3.55,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Haan ji, tees January unnees sau unasi, yaani 30 January 1979. Ab bataiye kya baat hai.",
+      "heard": "Haan ji, tees January unnees sau unasi, yaani 30 January 1979. Ab bataiye kya baat hai.",
+      "t": 5.07
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you, मोहम्मद जी, verify हो गया। आपके business loan की one lakh twenty-five thousand rupees की EMI thirteenth December को due थी, और अब three days overdue है।\n\nआप किस date तक payment कर पाएँगे?",
+      "t": 6.12,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Haan ji, abhi thoda problem hai, paise nahi hain abhi. Salary ek tarikh ko aati hai, tab kar dunga payment.",
+      "heard": "Haan ji, abhi thoda problem hai, paise nahi hain abhi. Salary ek tarikh ko aati hai, tab kar dunga payment.",
+      "t": 8.89
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात नहीं Irfan जी, मैं note कर लेती हूँ कि आप first January को payment कर देंगे। क्या मैं आपको payment link भेज दूँ?",
+      "t": 10.1,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Haan ji, theek hai, link bhej dijiye. Main dekh lega.",
+      "heard": "Haan ji, theek hai, link bhej dijiye. Main dekh lega.",
+      "t": 12.07
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Sure, मैं अभी आपके phone पर link भेज रही हूँ।",
+      "t": 12.89,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी Irfan जी, link आपके registered number पर SMS और WhatsApp दोनों पर भेज दिया है।",
+      "t": 16.46,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है Irfan जी, first January को payment हो जाएगा, बस याद रखिएगा। उम्मीद है जल्द सब ठीक हो जाएगा, अपना ध्यान रखिए।",
+      "t": 17.01,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.34,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 2.93,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 2.93,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 5.07,
+      "kind": "language",
+      "data": {
+        "language": "hinglish"
+      }
+    },
+    {
+      "t": 5.66,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 5.66,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 5.67,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 6.51,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 9.49,
+      "kind": "tool",
+      "data": {
+        "name": "record_payment_plan",
+        "args": {
+          "pay_date": "2027-01-01"
+        },
+        "result": {
+          "status": "recorded",
+          "instruction": "Confirm in one short sentence that they will pay \"first January को\". Then offer to send a payment link to their phone.",
+          "plan": "promise_to_pay"
+        }
+      }
+    },
+    {
+      "t": 15.67,
+      "kind": "payment_link",
+      "data": {
+        "url": "https://pay.lumenfinance.example/l/YC4MGjQS"
+      }
+    },
+    {
+      "t": 15.67,
+      "kind": "tool",
+      "data": {
+        "name": "send_payment_link",
+        "args": {},
+        "result": {
+          "status": "sent",
+          "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+        }
+      }
+    },
+    {
+      "t": 16.46,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 16.46,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.4,
+      "error": null
+    },
+    {
+      "name": "record_payment_plan",
+      "args": {
+        "pay_date": "2027-01-01"
+      },
+      "result": {
+        "status": "recorded",
+        "instruction": "Confirm in one short sentence that they will pay \"first January को\". Then offer to send a payment link to their phone.",
+        "plan": "promise_to_pay"
+      },
+      "ms": 1.1,
+      "error": null
+    },
+    {
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+      },
+      "ms": 2783.0,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

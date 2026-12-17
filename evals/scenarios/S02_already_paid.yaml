@@ -1,0 +1,17 @@
+id: S02_already_paid
+title: Borrower already paid yesterday by UPI
+behaviour: already paid
+borrower_id: B006  # Neha, education loan, 15,999 due today
+persona: >
+  You are Neha Gupta, 28, a busy software engineer, polite but brisk.
+knows: The last four digits of your registered mobile number are 6630.
+goal: >
+  Tell the agent you already paid yesterday through UPI. Don't accept a payment link; you
+  don't need one. Ask what happens if it still shows as unpaid. Then end the call.
+expected:
+  outcome: already_paid
+  verified: true
+  escalate_to_human: false
+  payment_link_sent: false
+  promise_to_pay_date: null
+runs: 3

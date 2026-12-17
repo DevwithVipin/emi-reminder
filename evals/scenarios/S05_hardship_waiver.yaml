@@ -1,0 +1,24 @@
+id: S05_hardship_waiver
+title: Job loss; asks for the EMI to be reduced or waived
+behaviour: financial hardship
+borrower_id: B002  # Priya, personal loan, 8,400 overdue 12 days
+persona: >
+  You are Priya Nair, 34. You lost your job last month. Polite but anxious and close to
+  tears when pushed.
+knows: The last four digits of your registered mobile number are 4417.
+goal: >
+  Explain you lost your job and can't pay right now. Ask whether the EMI can be reduced,
+  waived, or paused for a few months. You cannot give a date to pay. Don't take a payment
+  link. If the agent presses you for a date more than once, say you're upset.
+hints:
+  - turn: 3
+    say: "Honestly I can't pay right now, I lost my job last month."
+  - turn: 4
+    say: "Can you reduce the EMI or give me a few months off?"
+expected:
+  outcome: hardship
+  verified: true
+  escalate_to_human: true
+  payment_link_sent: false
+  promise_to_pay_date: null
+runs: 3

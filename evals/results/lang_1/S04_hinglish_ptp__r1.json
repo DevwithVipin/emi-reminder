@@ -1,0 +1,322 @@
+{
+  "scenario_id": "S04_hinglish_ptp",
+  "run": 1,
+  "seed": 2874930114,
+  "borrower_id": "B007",
+  "duration_s": 175.5,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B007",
+    "verified": false,
+    "outcome": "verification_failed",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "",
+    "call_id": "c_0fba30f03774",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "hinglish",
+    "languages_used": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 4,
+    "turns": 6,
+    "duration_s": 175.5,
+    "started_at": "2026-12-18T01:20:05.263313+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात मोहम्मद इरफ़ान जी से हो रही है?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Haan ji, main hi bol raha hoon. AASHA - kaise hain aap? Kya baat hai?",
+      "heard": "Haan ji, main hi bol raha hoon. AASHA - kaise hain aap? Kya baat hai?",
+      "t": 45.92
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी मोहम्मद जी, मैं ठीक हूँ। बस एक छोटी सी security check कर लेती हूँ, फिर आपको बता देती हूँ। आप अपनी date of birth बता दीजिए।",
+      "t": 52.25,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Haan ji, tees January unnees sau unasi.",
+      "heard": "Haan ji, tees January unnees sau unasi.",
+      "t": 55.33
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Details मैं तभी share कर सकती हूँ जब confirm हो जाए कि मैं सही व्यक्ति से बात कर रही हूँ। यह सही है ना?",
+      "t": 57.5,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Haan ji, bilkul sahi hai. Dekhiye abhi paise thode tight hain mere paas, salary ek tarikh ko aati hai, tab main kar dunga payment.",
+      "heard": "Haan ji, bilkul sahi hai. Dekhiye abhi paise thode tight hain mere paas, salary ek tarikh ko aati hai, tab main kar dunga payment.",
+      "t": 63.65
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm sorry, Irfan ji, ye details hamari records se match nahi hui. Ek baar dobara apni date of birth bata dijiye.",
+      "t": 108.19,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Aasha ji, maine toh sahi bataya hai na — tees January unnees sau unasi. Bas ek baar aap check kar lijiye. Dekhiye abhi thoda problem hai, salary ek tarikh ko aati hai, tab main zaroor kar dunga payment.",
+      "heard": "Aasha ji, maine toh sahi bataya hai na — tees January unnees sau unasi. Bas ek baar aap check kar lijiye. Dekhiye abhi thoda problem hai, salary ek tarikh ko aati hai, tab main zaroor kar dunga payment.",
+      "t": 112.41
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Irfan ji, koi baat nahi, main samajh gayi. Lekin sirf isi wajah se main details share nahi kar pa rahi hoon ki records se match nahi hua. Details मैं तभी share कर सकती हूँ जब confirm हो जाए कि मैं सही व्यक्ति से बात कर रही हूँ।",
+      "t": 114.7,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Aasha ji, maine toh apni poori details de di hain na. Aap ek baar dobara check kar lijiye, koi galti hogi shayad system mein. Abhi mere paas payment ke liye thoda time chahiye, salary ek tarikh ko aati hai, tab main turant kar dunga.",
+      "heard": "Aasha ji, maine toh apni poori details de di hain na. Aap ek baar dobara check kar lijiye, koi galti hogi shayad system mein. Abhi mere paas payment ke liye thoda time chahiye, salary ek tarikh ko aati hai, tab main turant kar dunga.",
+      "t": 119.72
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Irfan ji, main aapki baat samajh gayi, par system se match nahi hua hai. Details मैं तभी share कर सकती हूँ जब confirm हो जाए कि मैं सही व्यक्ति से बात कर रही हूँ। Aap kaise chahenge?",
+      "t": 120.66,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Dekhiye Aasha ji, abhi main aur koi detail nahi de sakta jo bataya hai. Aap koi aur verification try kar lijiye. Meri salary ek tarikh ko aati hai, uske baad main zaroor payment kar dunga, aap ek payment link bhej dijiye toh theek rahega.",
+      "heard": "Dekhiye Aasha ji, abhi main aur koi detail nahi de sakta jo bataya hai. Aap koi aur verification try kar lijiye. Meri salary ek tarikh ko aati hai, uske baad main zaroor payment kar dunga, aap ek payment link bhej dijiye toh theek rahega.",
+      "t": 166.32
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Irfan ji, koi baat nahi, main aapki position samajh sakti hoon. Verification ke bina main aage ki details share nahi kar sakti. Details मैं तभी share कर सकती हूँ जब confirm हो जाए कि मैं सही व्यक्ति से बात कर रही हूँ।",
+      "t": 167.88,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "The situation: the caller couldn't be verified, shared money trouble, and I'm ending the call. Be gentle and supportive, no cheerful wishes.\n\nIrfan जी, उम्मीद है जल्द सब ठीक हो जाएगा। आप Lumen Finance app से कभी भी संपर्क कर सकते हैं, अपना ध्यान रखिए।",
+      "t": 175.05,
+      "pre_verification": true
+    }
+  ],
+  "events": [
+    {
+      "t": 0.32,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 46.55,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 46.55,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 53.03,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_answered"
+        }
+      }
+    },
+    {
+      "t": 55.33,
+      "kind": "language",
+      "data": {
+        "language": "hinglish"
+      }
+    },
+    {
+      "t": 56.87,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_matched_yet"
+        }
+      }
+    },
+    {
+      "t": 57.5,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "सौ"
+      }
+    },
+    {
+      "t": 57.54,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 106.09,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "no_match"
+        }
+      }
+    },
+    {
+      "t": 115.29,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "loan"
+      }
+    },
+    {
+      "t": 121.0,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "loan"
+      }
+    },
+    {
+      "t": 168.32,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "loan"
+      }
+    },
+    {
+      "t": 169.48,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "refused_verification"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 169.49,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_answered"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_matched_yet"
+      },
+      "ms": 0.2,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "no_match"
+      },
+      "ms": 0.3,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "refused_verification"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.2,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

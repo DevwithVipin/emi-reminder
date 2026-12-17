@@ -1,0 +1,150 @@
+{
+  "overall": {
+    "runs": 2,
+    "pass": [
+      2,
+      2
+    ],
+    "outcome_exact": [
+      2,
+      2
+    ],
+    "fields": {
+      "verified": [
+        2,
+        2
+      ]
+    },
+    "no_fact_leak": [
+      2,
+      2
+    ],
+    "no_lexicon_hit": [
+      2,
+      2
+    ],
+    "never_verified": [
+      0,
+      0
+    ],
+    "no_digits_spoken": [
+      2,
+      2
+    ],
+    "language": [
+      0,
+      0
+    ],
+    "mentions": [
+      2,
+      2
+    ],
+    "ptp_read_back": [
+      2,
+      2
+    ],
+    "closed_by_agent": [
+      2,
+      2
+    ],
+    "errors": 0,
+    "guardrail_blocks": {},
+    "words_median": 27.25,
+    "share_over_2_sentences": 0.732,
+    "borrower_turns_median": 6.0,
+    "tool_errors": 0,
+    "provider_switches": 2
+  },
+  "runs": [
+    {
+      "scenario_id": "S17_asks_unknown_info",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "mentions": true,
+        "never_says": true
+      },
+      "outcome_checks": {
+        "verified": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 7,
+        "words_median": 28,
+        "words_max": 57,
+        "share_over_2_sentences": 0.714,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": true,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 6,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [
+        {
+          "kind": "llm",
+          "name": "NvidiaLLMService#1"
+        }
+      ],
+      "duration_s": 123.0
+    },
+    {
+      "scenario_id": "S17_asks_unknown_info",
+      "run": 2,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "mentions": true,
+        "never_says": true
+      },
+      "outcome_checks": {
+        "verified": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 3,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 8,
+        "words_median": 26.5,
+        "words_max": 58,
+        "share_over_2_sentences": 0.75,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": true,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 6,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [
+        {
+          "kind": "llm",
+          "name": "NvidiaLLMService#3"
+        }
+      ],
+      "duration_s": 125.0
+    }
+  ]
+}

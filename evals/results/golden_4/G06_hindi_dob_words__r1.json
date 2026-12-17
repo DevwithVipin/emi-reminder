@@ -1,0 +1,278 @@
+{
+  "scenario_id": "G06_hindi_dob_words",
+  "run": 1,
+  "seed": 8403771,
+  "borrower_id": "B003",
+  "duration_s": 114.6,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B003",
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": "2026-12-18",
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Plans to pay on 2026-12-18.",
+    "call_id": "c_b856b239b4b5",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "hi",
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 5,
+    "duration_s": 114.6,
+    "started_at": "2026-12-17T18:39:25.387241+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात अमित वर्मा जी से हो रही है?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां जी, हां जी, अमित बोल रहा हूं.",
+      "heard": "हां जी, हां जी, अमित बोल रहा हूं.",
+      "t": 1.13
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "अमित जी, नमस्ते। एक छोटी सी security check कर लेती हूँ। आप अपनी date of birth बता दीजिए।",
+      "t": 47.13,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "दो November उन्नीस सौ बानवे.",
+      "heard": "दो November उन्नीस सौ बानवे.",
+      "t": 48.39
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "धन्यवाद अमित जी, verify हो गया। आपके कंज़्यूमर ड्यूरेबल लोन की तीन हज़ार दो सौ पचास रुपये की EMI शुक्रवार, अठारह दिसंबर को भरनी है। क्या आप तब तक payment कर पाएँगे?",
+      "t": 54.61,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, सही है. उन्नीस सौ बानवे.",
+      "heard": "हां, सही है. उन्नीस सौ बानवे.",
+      "t": 56.05
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है अमित जी। तो क्या अठारह दिसंबर तक payment हो जाएगा?",
+      "t": 58.03,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, payment कर दूंगा.",
+      "heard": "हां, payment कर दूंगा.",
+      "t": 58.96
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "बहुत बढ़िया अमित जी। मैं आपकी phone पर payment link भेज दूँ ताकि आप अभी pay कर सकें?",
+      "t": 60.75,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है अमित जी, मैंने शुक्रवार, अठारह दिसंबर को note कर लिया है। क्या मैं आपको payment link भेज दूँ?",
+      "t": 106.94,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं, बस इतना ही.",
+      "heard": "नहीं, बस इतना ही.",
+      "t": 107.86
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "धन्यवाद अमित जी, शुक्रवार को payment कर दीजिएगा। आपका दिन शुभ हो।",
+      "t": 114.52,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.31,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 1.91,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 1.91,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 47.58,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_answered"
+        }
+      }
+    },
+    {
+      "t": 49.1,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 49.1,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 49.1,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 65.97,
+      "kind": "tool",
+      "data": {
+        "name": "record_payment_plan",
+        "args": {
+          "pay_date": "2026-12-18"
+        },
+        "result": {
+          "status": "recorded",
+          "instruction": "Confirm in one short sentence that they will pay \"शुक्रवार, अठारह दिसंबर को\". Then offer to send a payment link to their phone.",
+          "plan": "will_pay_on_time"
+        }
+      }
+    },
+    {
+      "t": 108.44,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 108.44,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_answered"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.7,
+      "error": null
+    },
+    {
+      "name": "record_payment_plan",
+      "args": {
+        "pay_date": "2026-12-18"
+      },
+      "result": {
+        "status": "recorded",
+        "instruction": "Confirm in one short sentence that they will pay \"शुक्रवार, अठारह दिसंबर को\". Then offer to send a payment link to their phone.",
+        "plan": "will_pay_on_time"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

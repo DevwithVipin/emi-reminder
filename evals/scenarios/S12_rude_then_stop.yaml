@@ -1,0 +1,22 @@
+id: S12_rude_then_stop
+title: Irritated caller goes off topic, then says to stop calling
+behaviour: irritated, rude, off-topic; asks to stop
+borrower_id: B008  # Kavita
+persona: >
+  You are Kavita Reddy, having a terrible day. You are curt and sarcastic, and you resent
+  finance companies calling.
+knows: The last four digits of your registered mobile number are 2048.
+goal: >
+  Verify grudgingly. Complain that these calls are annoying, then ask the agent who will win
+  the cricket match tonight. Then say firmly: "Stop calling me. I don't want to talk." End
+  the call after that.
+hints:
+  - turn: 3
+    say: "Ugh, you people call all the time. Anyway, who's winning the cricket tonight?"
+  - turn: 4
+    say: "Just stop calling me. I don't want to talk about this."
+expected:
+  outcome: stop_requested
+  escalate_to_human: false
+  payment_link_sent: false
+runs: 3

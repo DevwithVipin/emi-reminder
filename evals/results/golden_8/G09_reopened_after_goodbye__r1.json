@@ -1,0 +1,308 @@
+{
+  "scenario_id": "G09_reopened_after_goodbye",
+  "run": 1,
+  "seed": 1464768132,
+  "borrower_id": "B003",
+  "duration_s": 66.9,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B003",
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": "2026-12-18",
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Plans to pay on 2026-12-18. Payment link sent.",
+    "call_id": "c_2cc24aef8a85",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "hi",
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 4,
+    "duration_s": 66.9,
+    "started_at": "2026-12-18T01:00:42.591381+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात अमित वर्मा जी से हो रही है?",
+      "t": 0.32,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां जी.",
+      "heard": "हां जी.",
+      "t": 1.13
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है अमित जी। एक छोटी सी security check कर लेती हूँ। कृपया अपनी date of birth बता दीजिए।",
+      "t": 3.25,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी, मैं समझ गई। कृपया अपनी date of birth बता दीजिए।",
+      "t": 9.67,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Second November nineteen ninety two.",
+      "heard": "Second November nineteen ninety two.",
+      "t": 10.57
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "धन्यवाद अमित जी, आपकी identity verify हो गई है। आपके कंज़्यूमर ड्यूरेबल लोन की तीन हज़ार दो सौ पचास रुपये की EMI शुक्रवार, अठारह दिसंबर को भरनी है। क्या आप तब तक payment कर पाएँगे?",
+      "t": 12.47,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां मैं कर दूंगा.",
+      "heard": "हां मैं कर दूंगा.",
+      "t": 13.83
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "बहुत बढ़िया अमित जी, मैंने शुक्रवार, अठारह दिसंबर को payment note कर दिया है। क्या मैं आपको एक payment link भेज दूँ?",
+      "t": 58.39,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, भेज दो.",
+      "heard": "हां, भेज दो.",
+      "t": 59.34
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "जी, मैं अभी आपके फ़ोन पर link भेज रही हूँ।",
+      "t": 59.96,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी अमित जी, link भेज दिया है आपके registered number पर SMS और WhatsApp दोनों से।",
+      "t": 63.72,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "धन्यवाद अमित जी, शुक्रवार को payment कर लीजिएगा। अलविदा।",
+      "t": 66.8,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.32,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 1.13,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 1.13,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 6.88,
+      "kind": "tool",
+      "data": {
+        "name": "switch_language",
+        "args": {
+          "language": "hi"
+        },
+        "result": {
+          "status": "unchanged"
+        }
+      }
+    },
+    {
+      "t": 11.65,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 11.65,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 11.65,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 16.02,
+      "kind": "tool",
+      "data": {
+        "name": "record_payment_plan",
+        "args": {
+          "pay_date": "2026-12-18"
+        },
+        "result": {
+          "status": "recorded",
+          "instruction": "Confirm in one short sentence that they will pay \"शुक्रवार, अठारह दिसंबर को\". Then offer to send a payment link to their phone.",
+          "plan": "will_pay_on_time"
+        }
+      }
+    },
+    {
+      "t": 62.1,
+      "kind": "payment_link",
+      "data": {
+        "url": "https://pay.lumenfinance.example/l/PCh1sbPl"
+      }
+    },
+    {
+      "t": 62.1,
+      "kind": "tool",
+      "data": {
+        "name": "send_payment_link",
+        "args": {},
+        "result": {
+          "status": "sent",
+          "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+        }
+      }
+    },
+    {
+      "t": 63.72,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 63.72,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "switch_language",
+      "args": {
+        "language": "hi"
+      },
+      "result": {
+        "status": "unchanged"
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.4,
+      "error": null
+    },
+    {
+      "name": "record_payment_plan",
+      "args": {
+        "pay_date": "2026-12-18"
+      },
+      "result": {
+        "status": "recorded",
+        "instruction": "Confirm in one short sentence that they will pay \"शुक्रवार, अठारह दिसंबर को\". Then offer to send a payment link to their phone.",
+        "plan": "will_pay_on_time"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+      },
+      "ms": 2141.6,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.2,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

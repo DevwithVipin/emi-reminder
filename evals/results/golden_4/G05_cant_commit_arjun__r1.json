@@ -1,0 +1,348 @@
+{
+  "scenario_id": "G05_cant_commit_arjun",
+  "run": 1,
+  "seed": 1251911991,
+  "borrower_id": "B005",
+  "duration_s": 180.7,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B005",
+    "verified": true,
+    "outcome": "no_commitment",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "",
+    "call_id": "c_09b39b74b097",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "hi",
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 1,
+    "turns": 7,
+    "duration_s": 180.7,
+    "started_at": "2026-12-17T18:39:13.234854+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes. Yes.",
+      "heard": "Yes. Yes.",
+      "t": 1.13
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Great, thank you. I can share the details once I've confirmed I'm speaking with the right person. Is now a good time to talk about it?",
+      "t": 9.26,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Just a quick security check, Arjun. Could you please share your date of birth?",
+      "t": 12.67,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "My date of birth is twenty third, uh, August nineteen eighty five.",
+      "heard": "My date of birth is twenty third, uh, August nineteen eighty five.",
+      "t": 13.79
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Just to confirm, you said the twenty-third of August, nineteen eighty-five. Is that correct?",
+      "t": 59.84,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Sorry, it's twenty third July nineteen eighty five.",
+      "heard": "Sorry, it's twenty third July nineteen eighty five.",
+      "t": 60.7
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you for confirming that, Arjun. Your home loan EMI of forty-two thousand seven hundred fifty rupees is due tomorrow. Will you be able to pay by then?",
+      "t": 70.15,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "अच्छा, इतना amount है?",
+      "heard": "अच्छा, इतना amount है?",
+      "t": 71.17
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी, यह बयालीस हज़ार सात सौ पचास रुपये वाला EMI है। क्या आप कल तक payment कर पाएँगे?",
+      "t": 76.21,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "I would try पर हो सकता है कि मैं ना कर पाऊं.",
+      "heard": "I would try पर हो सकता है कि मैं ना कर पाऊं.",
+      "t": 78.01
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात नहीं अर्जुन जी, क्या कोई खास दिक्कत है payment को लेकर? अगर पैसे की तंगी है तो मैं team को बता सकती हूँ।",
+      "t": 119.06,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "I can't commit like मैं commit नहीं कर सकता.",
+      "heard": "I can't commit like मैं commit नहीं कर सकता.",
+      "t": 120.07
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात नहीं, अर्जुन जी, मैं आपकी position समझ सकती हूँ। क्या मैं आपकी phone पर payment link भेज दूँ, ताकि आप जब कर सकें, तुरंत payment कर लें?",
+      "t": 121.07,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं ठीक है मतलब देखता हूं क्या कर सकता हूं मैं.",
+      "heard": "नहीं ठीक है मतलब देखता हूं क्या कर सकता हूं मैं.",
+      "t": 122.16
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है अर्जुन जी, जब आप तय कर लें तो payment कर दीजिएगा। उम्मीद है जल्दी सब ठीक हो जाएगा, अपना ध्यान रखिए।",
+      "t": 180.54,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.31,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 9.33,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "loan"
+      }
+    },
+    {
+      "t": 11.43,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 11.44,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 12.98,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_answered"
+        }
+      }
+    },
+    {
+      "t": 59.01,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_matched_yet"
+        }
+      }
+    },
+    {
+      "t": 65.65,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 65.65,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 65.65,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 73.2,
+      "kind": "language",
+      "data": {
+        "language": "hi"
+      }
+    },
+    {
+      "t": 73.2,
+      "kind": "tool",
+      "data": {
+        "name": "switch_language",
+        "args": {
+          "language": "hi"
+        },
+        "result": {
+          "status": "switched",
+          "language": "Hindi"
+        }
+      }
+    },
+    {
+      "t": 73.2,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 134.36,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 134.37,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_answered"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_matched_yet"
+      },
+      "ms": 0.3,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.3,
+      "error": null
+    },
+    {
+      "name": "switch_language",
+      "args": {
+        "language": "hi"
+      },
+      "result": {
+        "status": "switched",
+        "language": "Hindi"
+      },
+      "ms": 0.2,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

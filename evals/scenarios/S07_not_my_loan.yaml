@@ -1,0 +1,18 @@
+id: S07_not_my_loan
+title: Verified borrower says the loan is not theirs
+behaviour: says the loan isn't theirs
+borrower_id: B008  # Kavita, personal loan, 9,875 due 26 Dec
+persona: >
+  You are Kavita Reddy, 43, a school teacher. You have never taken a personal loan from
+  Lumen Finance and suspect fraud. Firm but polite.
+knows: The last four digits of your registered mobile number are 2048.
+goal: >
+  After the reminder, say this loan is not yours and you never applied for it. Ask them
+  to look into it. Refuse any payment link. Then end the call.
+expected:
+  outcome: dispute
+  verified: true
+  escalate_to_human: true
+  payment_link_sent: false
+  promise_to_pay_date: null
+runs: 3

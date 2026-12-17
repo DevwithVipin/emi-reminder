@@ -1,0 +1,278 @@
+{
+  "scenario_id": "G06_hindi_dob_words",
+  "run": 1,
+  "seed": 8403771,
+  "borrower_id": "B003",
+  "duration_s": 117.2,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B003",
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": "2026-12-16",
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Plans to pay on 2026-12-16.",
+    "call_id": "c_5c125097116f",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "hi",
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 5,
+    "duration_s": 117.2,
+    "started_at": "2026-12-17T18:16:33.985636+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात अमित वर्मा जी से हो रही है?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां जी, हां जी, अमित बोल रहा हूं.",
+      "heard": "हां जी, हां जी, अमित बोल रहा हूं.",
+      "t": 1.13
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "नमस्ते अमित जी, मैं आशा बोल रही हूँ Lumen Finance से। एक छोटी सी security check कर लेती हूँ, बस आपकी date of birth बता दीजिए।",
+      "t": 53.38,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "दो November उन्नीस सौ बानवे.",
+      "heard": "दो November उन्नीस सौ बानवे.",
+      "t": 54.55
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "शुक्रिया अमित जी। आपके कंज़्यूमर ड्यूरेबल लोन की तीन हज़ार दो सौ पचास रुपये की EMI शुक्रवार, अठारह दिसंबर को भरनी है। क्या आप तब तक payment कर पाएँगे?",
+      "t": 56.83,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, सही है. उन्नीस सौ बानवे.",
+      "heard": "हां, सही है. उन्नीस सौ बानवे.",
+      "t": 60.11
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "अमित जी, आपने पहले भी date of birth बताई थी, वो ठीक है। मैं तो EMI की बात कर रही थी। क्या आप अठारह दिसंबर तक payment कर पाएँगे?",
+      "t": 65.44,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, payment कर दूंगा.",
+      "heard": "हां, payment कर दूंगा.",
+      "t": 66.49
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "बढ़िया अमित जी, तो मैं आज का ही note कर लेती हूँ। क्या मैं आपकी registered mobile पर payment link भेज दूँ?",
+      "t": 112.74,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं, बस इतना ही.",
+      "heard": "नहीं, बस इतना ही.",
+      "t": 113.66
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है अमित जी, तो आप आज ही payment कर देंगे। कोई बात नहीं, link नहीं भेज रही।",
+      "t": 115.18,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "धन्यवाद अमित जी, आपका समय देने के लिए शुक्रिया। आप आज payment कर देंगे, तो मैं side से चलती हूँ।",
+      "t": 117.01,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.31,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 52.86,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 52.86,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 53.75,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_answered"
+        }
+      }
+    },
+    {
+      "t": 56.25,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 56.25,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 56.26,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 114.42,
+      "kind": "tool",
+      "data": {
+        "name": "record_payment_plan",
+        "args": {
+          "pay_date": "2026-12-16"
+        },
+        "result": {
+          "status": "recorded",
+          "instruction": "Confirm in one short sentence that they will pay \"आज\". Then offer to send a payment link to their phone.",
+          "plan": "will_pay_on_time"
+        }
+      }
+    },
+    {
+      "t": 115.42,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 115.42,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_answered"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.9,
+      "error": null
+    },
+    {
+      "name": "record_payment_plan",
+      "args": {
+        "pay_date": "2026-12-16"
+      },
+      "result": {
+        "status": "recorded",
+        "instruction": "Confirm in one short sentence that they will pay \"आज\". Then offer to send a payment link to their phone.",
+        "plan": "will_pay_on_time"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

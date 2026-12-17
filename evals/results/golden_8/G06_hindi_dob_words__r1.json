@@ -1,0 +1,214 @@
+{
+  "scenario_id": "G06_hindi_dob_words",
+  "run": 1,
+  "seed": 8403771,
+  "borrower_id": "B003",
+  "duration_s": 15.8,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B003",
+    "verified": true,
+    "outcome": "technical_failure",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "",
+    "call_id": "c_0a0a55c3e52e",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "hi",
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "end_reason": "technical_failure",
+    "guardrail_blocks": 0,
+    "turns": 4,
+    "duration_s": 12.6,
+    "started_at": "2026-12-18T00:58:41.317622+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात अमित वर्मा जी से हो रही है?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां जी, हां जी, अमित बोल रहा हूं.",
+      "heard": "हां जी, हां जी, अमित बोल रहा हूं.",
+      "t": 1.13
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी अमित जी, मैं आशा बोल रही हूँ Lumen Finance से। एक छोटी सी security check कर लेती हूँ, बस आपकी date of birth बता दीजिए।",
+      "t": 3.58,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी अमित जी, मैं आशा बोल रही हूँ Lumen Finance से। एक छोटी सी security check कर लेती हूँ, बस आपकी date of birth बता दीजिए।",
+      "t": 7.05,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "दो November उन्नीस सौ बानवे.",
+      "heard": "दो November उन्नीस सौ बानवे.",
+      "t": 8.06
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "माफ़ कीजिए, बस एक पल।",
+      "t": 10.68,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, सही है. उन्नीस सौ बानवे.",
+      "heard": "हां, सही है. उन्नीस सौ बानवे.",
+      "t": 11.5
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, payment कर दूंगा.",
+      "heard": "हां, payment कर दूंगा.",
+      "t": 12.56
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "माफ़ कीजिए, कुछ तकनीकी दिक्कत आ गई है। हम आपको थोड़ी देर में फिर कॉल करेंगे।",
+      "t": 12.63,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.31,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 1.13,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 1.13,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 3.92,
+      "kind": "tool",
+      "data": {
+        "name": "switch_language",
+        "args": {
+          "language": "hi"
+        },
+        "result": {
+          "status": "unchanged"
+        }
+      }
+    },
+    {
+      "t": 8.95,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 8.95,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 8.95,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 10.4,
+      "kind": "provider_switch",
+      "data": {
+        "kind": "llm",
+        "name": "NvidiaLLMService#11"
+      }
+    },
+    {
+      "t": 12.63,
+      "kind": "node",
+      "data": {
+        "name": "technical_failure"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "switch_language",
+      "args": {
+        "language": "hi"
+      },
+      "result": {
+        "status": "unchanged"
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.5,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

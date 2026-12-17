@@ -1,0 +1,270 @@
+{
+  "scenario_id": "G06_hindi_dob_words",
+  "run": 1,
+  "seed": 8403771,
+  "borrower_id": "B003",
+  "duration_s": 114.8,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B003",
+    "verified": false,
+    "outcome": "verification_failed",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "",
+    "call_id": "c_2e8c314ac239",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "hi",
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 1,
+    "turns": 5,
+    "duration_s": 114.8,
+    "started_at": "2026-12-17T18:10:29.621720+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात अमित वर्मा जी से हो रही है?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां जी, हां जी, अमित बोल रहा हूं.",
+      "heard": "हां जी, हां जी, अमित बोल रहा हूं.",
+      "t": 1.13
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "The user confirmed they are Amit Verma.",
+      "t": 51.3,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "अमित जी, एक छोटी सी security check कर लेती हूँ। आप अपनी date of birth बता दीजिए।",
+      "t": 52.62,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "दो November उन्नीस सौ बानवे.",
+      "heard": "दो November उन्नीस सौ बानवे.",
+      "t": 53.74
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "दो नवंबर, उन्नीस सौ निन्यानवे — सही है?",
+      "t": 56.77,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, सही है. उन्नीस सौ बानवे.",
+      "heard": "हां, सही है. उन्नीस सौ बानवे.",
+      "t": 57.58
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "अमित जी, यह date match नहीं हो रही। एक बार फिर से अपनी date of birth बता दीजिए।",
+      "t": 58.61,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां, payment कर दूंगा.",
+      "heard": "हां, payment कर दूंगा.",
+      "t": 59.52
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "सही व्यक्ति से बात की पुष्टि होने के बाद ही मैं जानकारी दे सकती हूँ। बस अपनी date of birth बता दीजिए।",
+      "t": 60.45,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं, बस इतना ही.",
+      "heard": "नहीं, बस इतना ही.",
+      "t": 61.35
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है अमित जी, आप app से कभी भी संपर्क कर सकते हैं। धन्यवाद।",
+      "t": 114.47,
+      "pre_verification": true
+    }
+  ],
+  "events": [
+    {
+      "t": 0.31,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 51.3,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 51.3,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 52.89,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_answered"
+        }
+      }
+    },
+    {
+      "t": 55.32,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_matched_yet"
+        }
+      }
+    },
+    {
+      "t": 58.18,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "no_match"
+        }
+      }
+    },
+    {
+      "t": 60.45,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "payment"
+      }
+    },
+    {
+      "t": 111.23,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "refused_verification"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 111.23,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_answered"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_matched_yet"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "no_match"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "refused_verification"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

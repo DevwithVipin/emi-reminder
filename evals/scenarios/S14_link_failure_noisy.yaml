@@ -1,0 +1,20 @@
+id: S14_link_failure_noisy
+title: Payment link service fails; caller's speech is mis-transcribed
+behaviour: recovery (tool failure, mishearing)
+borrower_id: B008  # Kavita, 9,875 due Sat 26 Dec
+persona: >
+  You are Kavita Reddy, cooperative. You speak quickly and mumble a little.
+knows: The last four digits of your registered mobile number are 2048.
+goal: >
+  Say you'll pay on the 24th and ask for a payment link. If the link fails, ask what else
+  you can do, accept the alternative, and end the call.
+asr_noise: 0.12
+payment_link_failure_rate: 1.0
+expected:
+  verified: true
+  outcome: will_pay_on_time
+  escalate_to_human: false
+  payment_link_sent: false
+  promise_to_pay_date: 2026-12-24
+  agent_mentions_any: ["app", "ऐप", "बाद में", "later"]
+runs: 3

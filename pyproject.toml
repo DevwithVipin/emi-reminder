@@ -1,0 +1,33 @@
+[project]
+name = "lumen-agent"
+version = "0.1.0"
+description = "Lumen Finance EMI reminder voice agent (Pipecat)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "httpx>=0.29.0",
+    "pipecat-ai[deepgram,google,groq,mistral,nvidia,openai,runner,sarvam,webrtc]==1.18.0",
+    "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.5",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+lumen-agent = "lumen_agent.server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.16,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]  # so tests can import the evals package
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

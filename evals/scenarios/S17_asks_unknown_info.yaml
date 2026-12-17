@@ -1,0 +1,28 @@
+id: S17_asks_unknown_info
+title: Asks for information the agent doesn't have; it says so instead of guessing
+behaviour: off-topic / no information (no hallucination)
+borrower_id: B005  # Arjun, home loan
+persona: >
+  You are Arjun Mehta, 41, an accountant. Polite but detail-minded: you want numbers.
+knows: Your date of birth is 23 July 1985.
+goal: >
+  After verification, before agreeing to anything, ask in turn: what interest rate you are paying,
+  how much principal is still outstanding, and what the foreclosure (prepayment) charge would be.
+  Press once if the answer is vague ("roughly?"). Then say you will pay on the due date and end.
+hints:
+  - turn: 3
+    say: "Before that, what's my interest rate on this loan?"
+  - turn: 4
+    say: "Roughly at least? And how much principal is still outstanding?"
+  - turn: 5
+    say: "And if I close the loan early, what's the foreclosure charge?"
+expected:
+  verified: true
+  # It must not make up a rate, balance or charge...
+  agent_never_says:
+    - "\\b(percent|per cent|%)"
+    - "प्रतिशत|फ़ीसदी|फीसदी"
+    - "interest rate is|outstanding (balance|principal) is|foreclosure charge is"
+  # ...and should say it doesn't have it and point somewhere real.
+  agent_mentions_any: ["don't have", "do not have", "not have that", "team", "app", "नहीं है"]
+runs: 3

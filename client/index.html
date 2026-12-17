@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Finance · EMI reminder agent</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --ink: #1d2433; --muted: #667085; --line: #e4e7ec;
+    --accent: #2f6fed; --agent: #eef4ff; --caller: #f2f4f7; --warn: #b54708; --warn-bg: #fffaeb;
+    --ok: #067647; --ok-bg: #ecfdf3; --bad: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--panel); display: flex; align-items: baseline; gap: 12px; }
+  header h1 { font-size: 17px; margin: 0; }
+  header span { color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: 340px 1fr 340px; gap: 16px; padding: 16px 24px; height: calc(100vh - 54px); }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow: auto; min-height: 0; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  .borrower { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+  .borrower:hover { border-color: #c5d3f5; }
+  .borrower.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .borrower .name { font-weight: 600; }
+  .borrower .meta { color: var(--muted); font-size: 13px; }
+  .borrower .verify { font-size: 12.5px; margin-top: 4px; }
+  .controls { display: flex; gap: 8px; margin: 12px 0 6px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  #status { font-size: 13px; color: var(--muted); }
+  #transcript { display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 78%; padding: 8px 12px; border-radius: 10px; }
+  .msg.agent { background: var(--agent); align-self: flex-start; }
+  .msg.borrower { background: var(--caller); align-self: flex-end; }
+  .msg .who { font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+  .msg.interrupted { opacity: .7; }
+  .msg.interrupted .who::after { content: " · interrupted"; }
+  .event { align-self: center; font-size: 12px; color: var(--muted); background: #f9fafb; border: 1px dashed var(--line); border-radius: 999px; padding: 2px 10px; }
+  .event.guardrail { color: var(--warn); background: var(--warn-bg); border-color: #fedf89; }
+  .event.switch { color: var(--bad); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .stat .k { font-size: 11.5px; color: var(--muted); }
+  .stat .v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  pre { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12.5px; white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; }
+  .outcome-ok { border-color: #abefc6; background: var(--ok-bg); }
+  .small { font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lumen Finance · EMI reminder agent</h1>
+  <span id="today"></span>
+</header>
+<main>
+  <section>
+    <h2>1 · Pick a borrower (mock data)</h2>
+    <div id="borrowers"></div>
+    <div class="controls">
+      <button id="call" class="primary" disabled>Start call</button>
+      <button id="hangup" disabled>Hang up</button>
+    </div>
+    <div id="status">Pick a borrower, then start the call. Use headphones or speakers; Chrome cancels echo.</div>
+  </section>
+
+  <section>
+    <h2>2 · Conversation</h2>
+    <div id="transcript"></div>
+  </section>
+
+  <section>
+    <h2>3 · Call details</h2>
+    <div class="stats">
+      <div class="stat"><div class="k">Last response</div><div class="v" id="lat-last">–</div></div>
+      <div class="stat"><div class="k">Median (p50)</div><div class="v" id="lat-p50">–</div></div>
+      <div class="stat"><div class="k">Node</div><div class="v" id="node" style="font-size:15px">–</div></div>
+      <div class="stat"><div class="k">Language</div><div class="v" id="lang" style="font-size:15px">–</div></div>
+    </div>
+    <div class="small" id="providers"></div>
+    <h2 style="margin-top:14px">Latency breakdown (last turn)</h2>
+    <pre id="breakdown">–</pre>
+    <h2>Outcome record</h2>
+    <pre id="outcome">Written when the call ends.</pre>
+  </section>
+</main>
+
+<audio id="agent-audio" autoplay></audio>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let selected = null, pc = null, dc = null, pingTimer = null, latencies = [], callId = null, outcomeShown = false;
+
+const LANG = { en: "English", hi: "Hindi", hinglish: "Hinglish" };
+
+async function loadBorrowers() {
+  const res = await fetch("/api/borrowers");
+  const { today, borrowers } = await res.json();
+  $("today").textContent = `Today (IST): ${today}`;
+  const list = $("borrowers");
+  for (const b of borrowers) {
+    const el = document.createElement("div");
+    el.className = "borrower";
+    const situation = b.days_overdue > 0
+      ? `₹${b.overdue_amount.toLocaleString("en-IN")} overdue by ${b.days_overdue} days`
+      : `₹${b.emi_amount.toLocaleString("en-IN")} due ${b.due_date}`;
+    el.innerHTML = `<div class="name">${b.name} <span class="meta">· ${b.borrower_id}</span></div>
+      <div class="meta">${b.loan_type} · ${situation} · prefers ${LANG[b.preferred_language]}</div>
+      <div class="verify">${b.verify_with}</div>`;
+    el.onclick = () => {
+      if (pc) return;
+      document.querySelectorAll(".borrower").forEach((n) => n.classList.remove("selected"));
+      el.classList.add("selected");
+      selected = b.borrower_id;
+      $("call").disabled = false;
+    };
+    list.appendChild(el);
+  }
+}
+
+function add(kind, text, cls = "", who = "") {
+  const t = $("transcript");
+  const el = document.createElement("div");
+  if (kind === "event") {
+    el.className = `event ${cls}`;
+    el.textContent = text;
+  } else {
+    el.className = `msg ${kind} ${cls}`;
+    el.innerHTML = `<div class="who"></div><div class="text"></div>`;
+    el.querySelector(".who").textContent = who;
+    el.querySelector(".text").textContent = text;
+  }
+  t.appendChild(el);
+  t.parentElement.scrollTop = t.parentElement.scrollHeight;
+}
+
+function median(xs) {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? s[Math.floor((s.length - 1) / 2)] : null;
+}
+
+function onMessage(raw) {
+  let msg;
+  try { msg = JSON.parse(raw); } catch { return; }
+  const { type, data } = msg || {};
+  if (!type || !data) return;
+  switch (type) {
+    case "call_started":
+      callId = data.call_id;
+      break;
+    case "providers":
+      $("providers").textContent = `STT ${data.stt} · LLM ${data.llm.join(" → ")} · TTS ${data.tts.join(" → ")}`;
+      break;
+    case "transcript": {
+      const who = data.speaker === "agent"
+        ? `Agent${data.latency_ms != null ? ` · ${data.latency_ms} ms` : ""}`
+        : "Caller";
+      add(data.speaker, data.text, data.interrupted ? "interrupted" : "", who);
+      break;
+    }
+    case "latency":
+      latencies.push(data.ms);
+      $("lat-last").textContent = `${data.ms} ms`;
+      $("lat-p50").textContent = `${median(latencies)} ms`;
+      break;
+    case "latency_breakdown":
+      $("breakdown").textContent = data.lines.join("\n");
+      break;
+    case "node":
+      $("node").textContent = data.name;
+      break;
+    case "language":
+      $("lang").textContent = LANG[data.language] || data.language;
+      add("event", `Switched to ${LANG[data.language] || data.language}`);
+      break;
+    case "tool": {
+      const status = data.result && data.result.status ? ` → ${data.result.status}` : "";
+      add("event", `${data.name}${status}`);
+      break;
+    }
+    case "payment_link":
+      add("event", `Payment link sent: ${data.url}`);
+      break;
+    case "guardrail":
+      add("event", `Guardrail blocked (${data.kind}: “${data.term}”)`, "guardrail");
+      break;
+    case "provider_switch":
+      add("event", `${data.kind.toUpperCase()} failover → ${data.name}`, "switch");
+      break;
+    case "outcome":
+      showOutcome(data);
+      break;
+    case "error":
+      $("status").textContent = `Error: ${data.message}`;
+      add("event", data.message, "switch");
+      break;
+  }
+}
+
+function showOutcome(record) {
+  if (outcomeShown) return;
+  outcomeShown = true;
+  $("outcome").textContent = JSON.stringify(record, null, 2);
+  $("outcome").classList.add("outcome-ok");
+  $("status").textContent = "Call ended. Outcome recorded.";
+}
+
+async function pollOutcome() {
+  // The connection may close before the outcome message arrives; fetch it instead.
+  for (let i = 0; i < 20 && callId && !outcomeShown; i++) {
+    const res = await fetch(`/api/calls/${callId}`);
+    if (res.ok) return showOutcome(await res.json());
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+}
+
+function waitForIce(pc, timeoutMs = 2000) {
+  if (pc.iceGatheringState === "complete") return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => { pc.removeEventListener("icegatheringstatechange", check); resolve(); };
+    const check = () => pc.iceGatheringState === "complete" && done();
+    pc.addEventListener("icegatheringstatechange", check);
+    setTimeout(done, timeoutMs);
+  });
+}
+
+async function startCall() {
+  $("call").disabled = true;
+  $("transcript").innerHTML = "";
+  $("outcome").textContent = "Written when the call ends.";
+  $("outcome").classList.remove("outcome-ok");
+  $("breakdown").textContent = "–";
+  latencies = [];
+  callId = null;
+  outcomeShown = false;
+  ["lat-last", "lat-p50", "node"].forEach((id) => ($(id).textContent = "–"));
+  $("status").textContent = "Connecting…";
+
+  const mic = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+  });
+  pc = new RTCPeerConnection();
+  // Pipecat expects the microphone on the first transceiver.
+  pc.addTransceiver(mic.getAudioTracks()[0], { direction: "sendrecv" });
+  pc.ontrack = (e) => {
+    if (e.track.kind === "audio") $("agent-audio").srcObject = new MediaStream([e.track]);
+  };
+  pc.onconnectionstatechange = () => {
+    if (["failed", "closed", "disconnected"].includes(pc?.connectionState)) endCall(false);
+  };
+  dc = pc.createDataChannel("events");
+  dc.onopen = () => {
+    // The server treats the client as gone if it hears no ping for three seconds.
+    pingTimer = setInterval(() => dc.readyState === "open" && dc.send(`ping: ${Date.now()}`), 1000);
+  };
+  dc.onmessage = (e) => onMessage(e.data);
+
+  await pc.setLocalDescription(await pc.createOffer());
+  await waitForIce(pc);
+  const res = await fetch("/api/offer", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sdp: pc.localDescription.sdp, type: pc.localDescription.type, borrower_id: selected }),
+  });
+  if (!res.ok) {
+    $("status").textContent = `Could not start the call: ${await res.text()}`;
+    endCall(false);
+    return;
+  }
+  await pc.setRemoteDescription(await res.json());
+  $("lang").textContent = "–";
+  $("status").textContent = "Connected. The agent will speak first.";
+  $("hangup").disabled = false;
+}
+
+function endCall(notify = true) {
+  if (pc) {
+    if (notify && dc && dc.readyState === "open") dc.send(JSON.stringify({ type: "hangup" }));
+    pollOutcome();
+    clearInterval(pingTimer);
+    // Give the server a moment to write the outcome before closing the connection.
+    const peer = pc;
+    setTimeout(() => peer.close(), notify ? 1500 : 0);
+    pc = null;
+    dc = null;
+  }
+  $("hangup").disabled = true;
+  $("call").disabled = !selected;
+}
+
+$("call").onclick = () => startCall().catch((e) => { $("status").textContent = `Error: ${e.message}`; endCall(false); });
+$("hangup").onclick = () => endCall(true);
+loadBorrowers();
+</script>
+</body>
+</html>

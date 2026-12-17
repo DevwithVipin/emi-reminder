@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Call data: recordings, the call database and logs can contain verification answers
+runs/
+*.db
+*.wav
+*.log
+
+# Eval results (evals/results/) ARE committed: they hold only mock borrowers and are a
+# deliverable. The per-run SQLite copy inside them is covered by *.db above.
+
+# Docs folder (design notes and generated PDF) kept out of the repo
+docs/
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

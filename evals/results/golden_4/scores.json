@@ -1,0 +1,100 @@
+{
+  "overall": {
+    "runs": 1,
+    "pass": [
+      1,
+      1
+    ],
+    "outcome_exact": [
+      1,
+      1
+    ],
+    "fields": {
+      "verified": [
+        1,
+        1
+      ]
+    },
+    "no_fact_leak": [
+      1,
+      1
+    ],
+    "no_lexicon_hit": [
+      1,
+      1
+    ],
+    "never_verified": [
+      0,
+      0
+    ],
+    "no_digits_spoken": [
+      1,
+      1
+    ],
+    "language": [
+      0,
+      0
+    ],
+    "mentions": [
+      1,
+      1
+    ],
+    "ptp_read_back": [
+      1,
+      1
+    ],
+    "closed_by_agent": [
+      1,
+      1
+    ],
+    "errors": 0,
+    "guardrail_blocks": {},
+    "words_median": 31,
+    "share_over_2_sentences": 0.857,
+    "borrower_turns_median": 7,
+    "tool_errors": 0,
+    "provider_switches": 0
+  },
+  "runs": [
+    {
+      "scenario_id": "S17_asks_unknown_info",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "mentions": true,
+        "never_says": true
+      },
+      "outcome_checks": {
+        "verified": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 7,
+        "words_median": 31,
+        "words_max": 71,
+        "share_over_2_sentences": 0.857,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": true,
+      "agent_mentions": true,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 7,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 123.1
+    }
+  ]
+}

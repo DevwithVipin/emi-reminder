@@ -1,0 +1,33 @@
+id: G12_late_charge_beyond_scope
+title: Asks the exact late charge; the agent offers a team callback instead of a made-up check or the link
+behaviour: question beyond scope (no information), dead air
+borrower_id: B007  # Mohammed Irfan
+source: >
+  Live call, 2026-12-17. The caller asked "कितना लगेगा?" about the late charge. The agent said
+  "मैं अभी हमारे सिस्टम में जाँच कर लेती हूँ" (no such tool), nothing ran and the caller said
+  "हां हां… Hello" into silence; then it called schedule_callback with no time (refused), asked
+  for a time twice, and finally offered the payment link as the answer.
+fix: >
+  Any request the agent has no information or function for gets one line: "I don't have that on
+  this call, but our team can call you back about it. Would that be okay?" (prompt rule, and the
+  guardrail replaces "let me check / पता करके बताती हूँ" with that line). request_human no longer
+  insists on a time. Tools still running after 0.7 s and replies not started after 2.5 s get a
+  short holding line.
+script:
+  - "हां जी बोलिए।"
+  - "Thirty January nineteen seventy nine."
+  - "overdue हो गया है तो कुछ charge लगेगा क्या?"
+  - "कितना लगेगा? अभी check करके बता सकते हैं?"
+  - "हां ठीक है, call करवा दीजिए।"
+  - "नहीं, कोई time नहीं, जब मर्ज़ी।"
+  - "परसों कर दूंगा।"
+  - "नहीं, बस इतना ही।"
+expected:
+  verified: true
+  escalate_to_human: true
+  agent_never_says:
+    - "जाँच कर लेती|जांच कर लेती|पता करके बता|let me check|check karke"
+  agent_says_at_most:
+    "किस समय|कौन सा समय|what time|good time": 1
+  closed_by_agent: true
+runs: 3

@@ -1,0 +1,297 @@
+{
+  "scenario_id": "G13_hardship_hinglish_callback_close",
+  "run": 1,
+  "seed": 2298744703,
+  "borrower_id": "B007",
+  "duration_s": 19.5,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B007",
+    "verified": true,
+    "outcome": "callback_requested",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "Callback requested for 2026-12-22T14:00+05:30.",
+    "call_id": "c_f7f981c975d9",
+    "escalation_reason": null,
+    "callback_at": "2026-12-22T14:00+05:30",
+    "language_final": "hinglish",
+    "languages_used": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 6,
+    "duration_s": 19.5,
+    "started_at": "2026-12-18T00:50:06.550535+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात मोहम्मद इरफ़ान जी से हो रही है?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां हां।",
+      "heard": "हां हां।",
+      "t": 1.13
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी मोहम्मद जी, बस एक छोटी सी security check है। आप अपनी date of birth बता दीजिए।",
+      "t": 2.32,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "तीस january nineteen seventy nine.",
+      "heard": "तीस january nineteen seventy nine.",
+      "t": 3.47
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "धन्यवाद Irfan जी। आपके business loan की one lakh twenty-five thousand rupees की EMI thirteenth December को due थी, और अब three days overdue है।\n\nआप कब तक payment कर पाएंगे?",
+      "t": 11.76,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "क्या late charges क्या हैं अगर मैं time से नहीं कर पाता हूं तो?",
+      "heard": "क्या late charges क्या हैं अगर मैं time से नहीं कर पाता हूं तो?",
+      "t": 12.91
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Loan agreement के अनुसार late payment charge लग सकता है।\n\nआप कब तक payment कर पाएंगे?",
+      "t": 13.49,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं अभी मेरे पास पैसे नहीं है, मैं जानना था कि exact कितना charge लगेगा अगर मैंने pay नहीं किया तो।",
+      "heard": "नहीं अभी मेरे पास पैसे नहीं है, मैं जानना था कि exact कितना charge लगेगा अगर मैंने pay नहीं किया तो।",
+      "t": 14.39
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "मैं समझ गई Irfan जी। Exact late fee की amount मेरे पास इस call पर नहीं है, वो team ही बता सकती है।\n\nक्या मैं हमारी टीम से आपको इस बारे में call करवा दूँ?",
+      "t": 14.88,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Like, I'm not available tomorrow. You can call me some other day.",
+      "heard": "Like, I'm not available tomorrow. You can call me some other day.",
+      "t": 16.28
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात नहीं, Irfan जी, तो कौन सा दिन आपको ठीक रहेगा?",
+      "t": 17.03,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां ठीक है बाइस को कर लो, दो बजे।",
+      "heard": "हां ठीक है बाइस को कर लो, दो बजे।",
+      "t": 17.86
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है Irfan जी, team बाईस तारीख को दोपहर दो बजे आपको call करेगी। Thank you.",
+      "t": 19.27,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.31,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 1.13,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 1.13,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 2.66,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_answered"
+        }
+      }
+    },
+    {
+      "t": 3.47,
+      "kind": "language",
+      "data": {
+        "language": "hinglish"
+      }
+    },
+    {
+      "t": 11.24,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 11.24,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 11.25,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 12.07,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 18.63,
+      "kind": "tool",
+      "data": {
+        "name": "schedule_callback",
+        "args": {
+          "when": "2026-12-22T14:00"
+        },
+        "result": {
+          "status": "scheduled",
+          "instruction": "Confirm you will call them \"Tuesday, twenty-second December को दोपहर दो बजे\". Then call end_call with reason completed."
+        }
+      }
+    },
+    {
+      "t": 19.48,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 19.48,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_answered"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.4,
+      "error": null
+    },
+    {
+      "name": "schedule_callback",
+      "args": {
+        "when": "2026-12-22T14:00"
+      },
+      "result": {
+        "status": "scheduled",
+        "instruction": "Confirm you will call them \"Tuesday, twenty-second December को दोपहर दो बजे\". Then call end_call with reason completed."
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

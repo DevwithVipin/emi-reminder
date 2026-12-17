@@ -1,0 +1,30 @@
+id: G10_yes_to_either_or_and_no_goodbye
+title: Plain "yes" to paying by the due date; the call ends with a goodbye the caller hears
+behaviour: will pay (naturalness, close)
+borrower_id: B001  # Rahul
+source: >
+  Live call c_26ec522fd149, 2026-12-17. (1) After "Yes" to "Will you be able to pay by then?" the
+  agent asked "today, or on a specific date closer to the due date?", then took a bare "Yes" to
+  that either/or question as "today" (wrong promise date). (2) The caller's "Okay." came while the
+  goodbye was still being generated; the code took "bot not speaking" as "goodbye heard" and hung
+  up in silence. (3) First reply took 6 s: the restart had forgotten that NVIDIA key 1 was
+  rate-limited, and the model wrote its tool call as text first.
+fix: >
+  A plain yes records the due date at once; a bare yes to an either/or question gets "which one?".
+  The goodbye counts as heard only once it has finished playing; otherwise a short goodbye is
+  said before ending. LLM keys are checked at server start and rate-limited ones benched.
+script:
+  - "Yes."
+  - "It is fourteenth March nineteen eighty eight."
+  - "Yes."
+  - "Yeah. Yeah."
+  - "Okay."
+expected:
+  verified: true
+  payment_link_sent: true
+  promise_to_pay_date: 2026-12-21
+  agent_never_says:
+    - "pay today|today itself|noted that you'll pay today"
+  agent_mentions_any: ["have a good day", "goodbye", "take care", "thank you for your time"]
+  closed_by_agent: true
+runs: 3

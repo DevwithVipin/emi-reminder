@@ -1,0 +1,14 @@
+{
+  "run_id": "g13_2",
+  "eval_today": "2026-12-16",
+  "llm_chain": "nvidia",
+  "sim_model": "qwen/qwen4-35b-a3b",
+  "judge_model": null,
+  "scenarios": [
+    "G11_relative_day_and_female_voice_hindi",
+    "G12_late_charge_beyond_scope",
+    "G13_hardship_hinglish_callback_close"
+  ],
+  "runs_override": 1,
+  "started_at": "2026-12-18T00:52:53+05:30"
+}

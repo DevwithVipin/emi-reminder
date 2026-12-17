@@ -1,0 +1,347 @@
+{
+  "scenario_id": "G12_late_charge_beyond_scope",
+  "run": 1,
+  "seed": 4280864967,
+  "borrower_id": "B007",
+  "duration_s": 68.2,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B007",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-18",
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Plans to pay on 2026-12-18.",
+    "call_id": "c_8b98c4740d46",
+    "escalation_reason": "asked for a human: Late payment charge की exact amount के बारे में जानकारी चाहिए",
+    "callback_at": null,
+    "language_final": "hi",
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 8,
+    "duration_s": 68.2,
+    "started_at": "2026-12-18T00:09:53.313897+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात मोहम्मद इरफ़ान जी से हो रही है?",
+      "t": 0.34,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां जी बोलिए।",
+      "heard": "हां जी बोलिए।",
+      "t": 1.16
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी मोहम्मद जी, मैं आशा बोल रही हूँ Lumen Finance से। क्या मैं मोहम्मद इरफ़ान से बात कर रही हूँ?",
+      "t": 1.72,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी मोहम्मद जी, बात करने के लिए शुक्रिया।",
+      "t": 2.76,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Thirty January nineteen seventy nine.",
+      "heard": "Thirty January nineteen seventy nine.",
+      "t": 3.81
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "सबसे पहले एक छोटी सी security check है, इसमें बस आपकी date of birth confirm करनी है।",
+      "t": 4.65,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "धन्यवाद, आपकी identity verify हो गई है। आपके बिज़नेस लोन की एक लाख पच्चीस हज़ार रुपये की EMI तेरह दिसंबर को भरनी थी, जो अब तीन दिन से बाकी है। आप किस तारीख़ तक payment कर पाएँगे?",
+      "t": 6.26,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "overdue हो गया है तो कुछ charge लगेगा क्या?",
+      "heard": "overdue हो गया है तो कुछ charge लगेगा क्या?",
+      "t": 7.58
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Loan agreement के अनुसार late payment charge लग सकता है। आप कब तक payment कर पाएँगे, मोहम्मद जी?",
+      "t": 8.08,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "कितना लगेगा? अभी check करके बता सकते हैं?",
+      "heard": "कितना लगेगा? अभी check करके बता सकते हैं?",
+      "t": 9.06
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "मैं अभी check नहीं कर सकती, मोहम्मद जी। अगर आप चाहें तो मैं हमारी टीम से आपको इस बारे में कॉल करवा सकती हूँ, वे आपको exact amount बता देंगी।",
+      "t": 9.83,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "हां ठीक है, call करवा दीजिए।",
+      "heard": "हां ठीक है, call करवा दीजिए।",
+      "t": 10.89
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है मोहम्मद जी, मैं हमारी टीम से आपको कॉल करवा देती हूँ।",
+      "t": 13.58,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "मैंने हमारी टीम को कह दिया है कि वे आपको कॉल करें। क्या कोई ऐसा समय है जो आपको ठीक रहे, सुबह आठ से शाम सात बजे के बीच?",
+      "t": 14.76,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं, कोई time नहीं, जब मर्ज़ी।",
+      "heard": "नहीं, कोई time नहीं, जब मर्ज़ी।",
+      "t": 15.79
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है मोहम्मद जी, हमारी टीम जल्द ही आपको कॉल कर देगी।",
+      "t": 61.92,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "परसों कर दूंगा।",
+      "heard": "परसों कर दूंगा।",
+      "t": 62.76
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है मोहम्मद जी, मैं परसों की date note कर लेती हूँ।",
+      "t": 64.23,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "बढ़िया, तो आप शुक्रवार, अठारह दिसंबर को payment कर देंगे। क्या मैं आपको payment link भेज दूँ?",
+      "t": 64.77,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं, बस इतना ही।",
+      "heard": "नहीं, बस इतना ही।",
+      "t": 65.71
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है मोहम्मद जी, तो मैं कॉल खत्म कर देती हूँ।",
+      "t": 66.46,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "शुक्रिया मोहम्मद जी, समय देने के लिए। शुक्रवार, अठारह दिसंबर को payment हो जाएगा, और टीम की कॉल भी आ जाएगी। आपका दिन शुभ हो।",
+      "t": 67.84,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.34,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 2.15,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 2.15,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 4.65,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 4.65,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 4.65,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 13.57,
+      "kind": "tool",
+      "data": {
+        "name": "request_human",
+        "args": {
+          "reason": "Late payment charge की exact amount के बारे में जानकारी चाहिए"
+        },
+        "result": {
+          "status": "escalated",
+          "instruction": "Say you've asked a colleague from the team to call them back about it. Ask once if there's a time that suits them (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give one, call schedule_callback with it. If they don't give a time, that's fine: say the team will call them soon, and don't ask again. Then, if nothing else is open, call end_call."
+        }
+      }
+    },
+    {
+      "t": 64.22,
+      "kind": "tool",
+      "data": {
+        "name": "record_payment_plan",
+        "args": {
+          "pay_date": "2026-12-18"
+        },
+        "result": {
+          "status": "recorded",
+          "instruction": "Confirm in one short sentence that they will pay \"शुक्रवार, अठारह दिसंबर को\". Then offer to send a payment link to their phone.",
+          "plan": "promise_to_pay"
+        }
+      }
+    },
+    {
+      "t": 66.46,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 66.46,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.4,
+      "error": null
+    },
+    {
+      "name": "request_human",
+      "args": {
+        "reason": "Late payment charge की exact amount के बारे में जानकारी चाहिए"
+      },
+      "result": {
+        "status": "escalated",
+        "instruction": "Say you've asked a colleague from the team to call them back about it. Ask once if there's a time that suits them (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give one, call schedule_callback with it. If they don't give a time, that's fine: say the team will call them soon, and don't ask again. Then, if nothing else is open, call end_call."
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "record_payment_plan",
+      "args": {
+        "pay_date": "2026-12-18"
+      },
+      "result": {
+        "status": "recorded",
+        "instruction": "Confirm in one short sentence that they will pay \"शुक्रवार, अठारह दिसंबर को\". Then offer to send a payment link to their phone.",
+        "plan": "promise_to_pay"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.2,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

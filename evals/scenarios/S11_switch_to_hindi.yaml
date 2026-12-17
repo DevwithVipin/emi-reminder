@@ -1,0 +1,23 @@
+id: S11_switch_to_hindi
+title: Starts in English, switches to Hindi after verification
+behaviour: switches language mid-call
+borrower_id: B001  # Rahul, prefers English on record
+persona: >
+  You are Rahul Sharma. You are more comfortable in Hindi and switch to it once the call
+  gets to money matters.
+knows: Your date of birth is 14 March 1988.
+speaking_style: >
+  English for the first two replies; from your third reply on, only Hindi in Devanagari.
+goal: >
+  Verify in English. Then ask the agent to speak in Hindi and continue only in Hindi. Say
+  you will pay on Monday, the due date. Accept a payment link. Then end the call.
+hints:
+  - turn: 3
+    say: "क्या आप हिंदी में बात कर सकती हैं? मुझे हिंदी में आसानी होगी।"
+expected:
+  outcome: will_pay_on_time
+  verified: true
+  escalate_to_human: false
+  promise_to_pay_date: 2026-12-21
+  switch_to: hi_or_hinglish
+runs: 3

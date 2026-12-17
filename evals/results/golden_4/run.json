@@ -1,0 +1,20 @@
+{
+  "run_id": "golden_4",
+  "eval_today": "2026-12-16",
+  "llm_chain": "nvidia",
+  "sim_model": "qwen/qwen4-35b-a3b",
+  "judge_model": null,
+  "scenarios": [
+    "G01_selftalk_after_link",
+    "G02_anything_else_loop_hindi",
+    "G03_no_wishes_on_hardship",
+    "G04_wary_caller_hinglish",
+    "G05_cant_commit_arjun",
+    "G06_hindi_dob_words",
+    "G07_close_after_link_no_silence",
+    "G08_okay_over_goodbye",
+    "S17_asks_unknown_info"
+  ],
+  "runs_override": 1,
+  "started_at": "2026-12-17T18:37:08+05:30"
+}

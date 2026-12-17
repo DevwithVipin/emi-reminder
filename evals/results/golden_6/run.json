@@ -1,0 +1,15 @@
+{
+  "run_id": "golden_6",
+  "eval_today": "2026-12-16",
+  "llm_chain": "nvidia",
+  "sim_model": "qwen/qwen4-35b-a3b",
+  "judge_model": null,
+  "scenarios": [
+    "G01_selftalk_after_link",
+    "G02_anything_else_loop_hindi",
+    "G08_okay_over_goodbye",
+    "G09_reopened_after_goodbye"
+  ],
+  "runs_override": 1,
+  "started_at": "2026-12-17T19:14:24+05:30"
+}

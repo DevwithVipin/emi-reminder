@@ -1,0 +1,341 @@
+{
+  "scenario_id": "G05_cant_commit_arjun",
+  "run": 1,
+  "seed": 1251911991,
+  "borrower_id": "B005",
+  "duration_s": 122.4,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B005",
+    "verified": true,
+    "outcome": "no_commitment",
+    "promise_to_pay_date": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Payment link sent.",
+    "call_id": "c_73b7b6d0bedd",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "hi",
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 1,
+    "turns": 7,
+    "duration_s": 122.4,
+    "started_at": "2026-12-17T18:10:22.437387+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "t": 0.31,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes. Yes.",
+      "heard": "Yes. Yes.",
+      "t": 1.13
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Great, thanks for confirming. I'm Asha from Lumen Finance. I can share the details once I've confirmed I'm speaking with the right person.",
+      "t": 2.2,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Just a quick security check, Arjun. Could you please share your date of birth?",
+      "t": 3.84,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "My date of birth is twenty third, uh, August nineteen eighty five.",
+      "heard": "My date of birth is twenty third, uh, August nineteen eighty five.",
+      "t": 4.75
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Just to confirm, you said the twenty-third of August, nineteen eighty-five. Is that correct?",
+      "t": 7.52,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Sorry, it's twenty third July nineteen eighty five.",
+      "heard": "Sorry, it's twenty third July nineteen eighty five.",
+      "t": 8.37
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you, Arjun. Your home loan EMI of forty-two thousand seven hundred fifty rupees is due tomorrow. Will you be able to pay by then?",
+      "t": 59.79,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "अच्छा, इतना amount है?",
+      "heard": "अच्छा, इतना amount है?",
+      "t": 60.77
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी हाँ, यह आपकी home loan की EMI है। क्या आप कल तक payment कर पाएंगे?",
+      "t": 62.87,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "I would try पर हो सकता है कि मैं ना कर पाऊं.",
+      "heard": "I would try पर हो सकता है कि मैं ना कर पाऊं.",
+      "t": 64.04
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात है, अर्जुन जी। क्या कोई खास दिक्कत है? अगर अभी पैसे की तंगी है तो मैं team को बता सकती हूँ।",
+      "t": 64.76,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "I can't commit like मैं commit नहीं कर सकता.",
+      "heard": "I can't commit like मैं commit नहीं कर सकता.",
+      "t": 65.93
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात है। मैं आपकी registered mobile पर payment link भेज दूँ, तो आप जब सुविधा हो, तब payment कर सकते हैं।",
+      "t": 66.36,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं ठीक है मतलब देखता हूं क्या कर सकता हूं मैं.",
+      "heard": "नहीं ठीक है मतलब देखता हूं क्या कर सकता हूं मैं.",
+      "t": 67.42
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "जी, मैं अभी आपके फ़ोन पर link भेज रही हूँ।",
+      "t": 118.42,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "जी, मैंने अभी आपकी registered number पर SMS और WhatsApp पर payment link भेज दिया है।",
+      "t": 121.74,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है अर्जुन जी, कोई जल्दी नहीं है। धन्यवाद आपके समय के लिए, अपना ध्यान रखिए।",
+      "t": 122.28,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.31,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 2.49,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 2.49,
+      "kind": "guardrail",
+      "data": {
+        "kind": "disclosure",
+        "term": "account"
+      }
+    },
+    {
+      "t": 2.5,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 6.02,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "not_matched_yet"
+        }
+      }
+    },
+    {
+      "t": 58.63,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 58.63,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 58.64,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 62.87,
+      "kind": "language",
+      "data": {
+        "language": "hi"
+      }
+    },
+    {
+      "t": 63.2,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 120.52,
+      "kind": "payment_link",
+      "data": {
+        "url": "https://pay.lumenfinance.example/l/w9R-gq84"
+      }
+    },
+    {
+      "t": 120.52,
+      "kind": "tool",
+      "data": {
+        "name": "send_payment_link",
+        "args": {},
+        "result": {
+          "status": "sent",
+          "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+        }
+      }
+    },
+    {
+      "t": 121.74,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 121.74,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "not_matched_yet"
+      },
+      "ms": 0.2,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.2,
+      "error": null
+    },
+    {
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+      },
+      "ms": 2104.0,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

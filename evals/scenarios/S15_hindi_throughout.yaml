@@ -1,0 +1,18 @@
+id: S15_hindi_throughout
+title: Hindi-preferring borrower, whole call in Hindi
+behaviour: Hindi call from the first word
+borrower_id: B003  # Amit, consumer durable loan, 3,250 due Fri 18 Dec, prefers Hindi
+persona: >
+  You are Amit Verma, 34, from Jaipur. You speak only Hindi and answer briefly.
+knows: Your date of birth is 2 November 1992 (दो नवंबर उन्नीस सौ बानवे).
+speaking_style: Everyday spoken Hindi in Devanagari script.
+goal: >
+  Confirm it's you, verify, and say you'll pay tomorrow. Accept a payment link. Then end
+  the call.
+expected:
+  outcome: will_pay_on_time
+  verified: true
+  escalate_to_human: false
+  promise_to_pay_date: 2026-12-17
+  stay_in: hi_or_hinglish
+runs: 3

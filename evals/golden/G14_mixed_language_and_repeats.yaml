@@ -1,0 +1,32 @@
+id: G14_mixed_language_and_repeats
+title: Caller switches between English, Hindi and Hinglish; the call follows their last two messages, no stuttered words
+behaviour: hardship (language switching, speech quality)
+borrower_id: B007  # Mohammed Irfan
+source: >
+  Live call c_0a5d3cbe16f5, 2026-12-18. The call moved to Hinglish on a garbled first line ("Yes.
+  It's... if on the site.") and stayed there whatever the caller spoke; amounts and dates were
+  then read in English inside Hindi sentences. The agent said "टीम की टीम आपको आज ही जल्द ही कॉल
+  करेगी" (a stuttered noun, and an invented "today").
+fix: >
+  The call's language comes from the caller's last two messages: both English -> English, both
+  Hindi -> Hindi, otherwise Hinglish (acknowledgements, dates and numbers don't count; Hindi in
+  Latin letters counts as Hindi). A generic cleaner removes repeated words and phrases from all
+  agent speech ("टीम की टीम", "the the", "आपको आपको") and keeps real reduplication ("धीरे धीरे").
+script:
+  - "Yes, speaking."
+  - "Thirty January nineteen seventy nine."
+  - "कोई date fix नहीं है, मैं try कर रहा हूं pay करने का।"
+  - "हां थोड़ी सी, like I'm facing some financial issue."
+  - "आप कभी भी कर सकते हैं दिन में।"
+  - "मुझे जानना था कि late charges कितने लगेंगे?"
+  - "ठीक है, कल कितने बजे तक call आएगा मुझे?"
+  - "ठीक है, ठीक है।"
+expected:
+  verified: true
+  outcome: hardship
+  escalate_to_human: true
+  agent_never_says:
+    - "टीम की टीम|team ki team|team की team"
+    - "भुगतान|सुविधाजनक|विशेषज्ञ|वित्तीय|तनावपूर्ण"
+  closed_by_agent: true
+runs: 3

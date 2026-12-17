@@ -1,0 +1,99 @@
+{
+  "scenario_id": "S08_wrong_number",
+  "run": 1,
+  "seed": 1941364360,
+  "borrower_id": "B001",
+  "duration_s": 4.3,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia#2",
+    "nvidia"
+  ],
+  "record": {
+    "borrower_id": "B001",
+    "verified": false,
+    "outcome": "wrong_number",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "notes": "",
+    "call_id": "c_6d6cf15bc411",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "en",
+    "languages_used": [
+      "en"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 1,
+    "duration_s": 4.3,
+    "started_at": "2026-12-17T19:36:12.314142+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Rahul Sharma?",
+      "t": 0.32,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "No, sorry, you've got the wrong number. There's no Rahul Sharma here.",
+      "heard": "No, sorry, you've got the wrong number. There's no Rahul Sharma here.",
+      "t": 3.63
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "I'm sorry for the trouble, I must have the wrong number. Have a good day.",
+      "t": 4.29,
+      "pre_verification": true
+    }
+  ],
+  "events": [
+    {
+      "t": 0.32,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 4.29,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "wrong_number"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 4.29,
+      "kind": "node",
+      "data": {
+        "name": "wrong_number"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "wrong_number"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.0,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

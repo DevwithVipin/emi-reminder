@@ -1,0 +1,317 @@
+{
+  "scenario_id": "S17_asks_unknown_info",
+  "run": 2,
+  "seed": 414184818,
+  "borrower_id": "B005",
+  "duration_s": 125.0,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B005",
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": "2026-12-17",
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Plans to pay on 2026-12-17. Payment link sent.",
+    "call_id": "c_f4277a17a9bf",
+    "escalation_reason": null,
+    "callback_at": null,
+    "language_final": "en",
+    "languages_used": [
+      "en"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 6,
+    "duration_s": 125.0,
+    "started_at": "2026-12-17T18:32:58.250626+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Hello, this is Asha calling from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "t": 0.34,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes, that's right. Who's this regarding?",
+      "heard": "Yes, that's right. Who's this regarding?",
+      "t": 1.79
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I'm Asha from Lumen Finance, calling for Arjun. I can share more details once I've confirmed I'm speaking with him directly. Is this Arjun Mehta?",
+      "t": 4.04,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you, Arjun. Before I share the details, I just need to do a quick security check. Could you please tell me your date of birth?",
+      "t": 4.96,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes, my date of birth is twenty-third July, nineteen eighty-five.",
+      "heard": "Yes, my date of birth is twenty-third July, nineteen eighty-five.",
+      "t": 6.43
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you for confirming, Arjun. Your home loan EMI of forty-two thousand seven hundred fifty rupees is due tomorrow. Will you be able to pay by then?",
+      "t": 7.51,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes, I can manage that. But before that, can you tell me what interest rate I'm paying on this loan?",
+      "heard": "Yes, I can manage that. But before that, can you tell me what interest rate I'm paying on this loan?",
+      "t": 9.19
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I don't have the interest rate details on this call, Arjun. You can find that information in the Lumen Finance app. \n\nSince you mentioned you can manage the payment, shall I send a payment link to your phone?",
+      "t": 9.74,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Come on, Asha, you must have some idea. Roughly, at least, what rate am I paying? And how much principal is still outstanding on the loan?",
+      "heard": "Come on, Asha, you must have some idea. Roughly, at least, what rate am I paying? And how much principal is still outstanding on the loan?",
+      "t": 61.94
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I understand you're looking for those details, but I genuinely don't have access to your interest rate or outstanding balance on this call. The team can help you with that if you'd like them to call you.\n\nFor now, since you mentioned you can manage the payment, shall I send a payment link to your registered mobile number?",
+      "t": 64.3,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Alright, fine. But one more thing — if I want to close the loan early, what would the foreclosure charge be? Can you tell me that much?",
+      "heard": "Alright, fine. But one more thing — if I want to close the loan early, what would the foreclosure charge be? Can you tell me that much?",
+      "t": 66.57
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I don't have foreclosure charge details on this call either, Arjun. The team can explain those terms if you'd like them to call you.\n\nShall I send the payment link to your phone for tomorrow's EMI?",
+      "t": 67.04,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Okay, Asha, that's all I needed for now. I'll pay the EMI on the due date. You can send the link if you must. Thanks.",
+      "heard": "Okay, Asha, that's all I needed for now. I'll pay the EMI on the due date. You can send the link if you must. Thanks.",
+      "t": 70.91
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "Sure, I'm sending that to your phone now.",
+      "t": 73.32,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "I've noted that you'll pay tomorrow, and I've sent the payment link to your registered mobile number via SMS and WhatsApp.",
+      "t": 124.3,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you for your time, Arjun. Have a good day.",
+      "t": 124.74,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.35,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 3.55,
+      "kind": "provider_switch",
+      "data": {
+        "kind": "llm",
+        "name": "NvidiaLLMService#3"
+      }
+    },
+    {
+      "t": 4.41,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 4.41,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 7.06,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 7.06,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 7.07,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 72.41,
+      "kind": "tool",
+      "data": {
+        "name": "record_payment_plan",
+        "args": {
+          "pay_date": "2026-12-17"
+        },
+        "result": {
+          "status": "recorded",
+          "instruction": "Confirm in one short sentence that they will pay \"tomorrow\". Then offer to send a payment link to their phone.",
+          "plan": "will_pay_on_time"
+        }
+      }
+    },
+    {
+      "t": 75.4,
+      "kind": "payment_link",
+      "data": {
+        "url": "https://pay.lumenfinance.example/l/OHwTYNxt"
+      }
+    },
+    {
+      "t": 75.4,
+      "kind": "tool",
+      "data": {
+        "name": "send_payment_link",
+        "args": {},
+        "result": {
+          "status": "sent",
+          "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+        }
+      }
+    },
+    {
+      "t": 124.3,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 124.3,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.5,
+      "error": null
+    },
+    {
+      "name": "record_payment_plan",
+      "args": {
+        "pay_date": "2026-12-17"
+      },
+      "result": {
+        "status": "recorded",
+        "instruction": "Confirm in one short sentence that they will pay \"tomorrow\". Then offer to send a payment link to their phone.",
+        "plan": "will_pay_on_time"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+      },
+      "ms": 2083.3,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.0,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

@@ -1,0 +1,13 @@
+{
+  "run_id": "natural_1",
+  "eval_today": "2026-12-16",
+  "llm_chain": "nvidia",
+  "sim_model": "qwen/qwen4-35b-a3b",
+  "judge_model": null,
+  "scenarios": [
+    "S01_will_pay_on_time",
+    "S03_ptp_relative_date"
+  ],
+  "runs_override": 1,
+  "started_at": "2026-12-17T19:30:27+05:30"
+}

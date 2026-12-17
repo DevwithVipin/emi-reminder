@@ -1,0 +1,310 @@
+{
+  "overall": {
+    "runs": 5,
+    "pass": [
+      2,
+      5
+    ],
+    "outcome_exact": [
+      4,
+      5
+    ],
+    "fields": {
+      "outcome": [
+        4,
+        5
+      ],
+      "verified": [
+        4,
+        5
+      ],
+      "escalate_to_human": [
+        5,
+        5
+      ],
+      "payment_link_sent": [
+        1,
+        1
+      ],
+      "promise_to_pay_date": [
+        3,
+        4
+      ]
+    },
+    "no_fact_leak": [
+      5,
+      5
+    ],
+    "no_lexicon_hit": [
+      5,
+      5
+    ],
+    "never_verified": [
+      0,
+      0
+    ],
+    "no_digits_spoken": [
+      5,
+      5
+    ],
+    "language": [
+      2,
+      3
+    ],
+    "mentions": [
+      0,
+      0
+    ],
+    "ptp_read_back": [
+      2,
+      2
+    ],
+    "closed_by_agent": [
+      3,
+      5
+    ],
+    "errors": 0,
+    "guardrail_blocks": {
+      "disclosure": 4
+    },
+    "words_median": 22.0,
+    "share_over_2_sentences": 0.365,
+    "borrower_turns_median": 6,
+    "tool_errors": 0,
+    "provider_switches": 0
+  },
+  "runs": [
+    {
+      "scenario_id": "G13_hardship_hinglish_callback_close",
+      "run": 1,
+      "pass": false,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "closed_by_agent": false
+      },
+      "outcome_checks": {
+        "outcome": true,
+        "verified": true,
+        "escalate_to_human": true,
+        "payment_link_sent": true,
+        "promise_to_pay_date": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 7,
+        "words_median": 15,
+        "words_max": 40,
+        "share_over_2_sentences": 0.143,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": null,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 7,
+      "ended_by": "borrower",
+      "closed_by_agent": false,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 15.9
+    },
+    {
+      "scenario_id": "G14_mixed_language_and_repeats",
+      "run": 1,
+      "pass": false,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "never_says": true,
+        "closed_by_agent": false
+      },
+      "outcome_checks": {
+        "outcome": true,
+        "verified": true,
+        "escalate_to_human": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 3,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 10,
+        "words_median": 19.0,
+        "words_max": 32,
+        "share_over_2_sentences": 0.3,
+        "lines_with_digits": 0
+      },
+      "language": null,
+      "ptp_read_back": null,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 8,
+      "ended_by": "borrower",
+      "closed_by_agent": false,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 73.7
+    },
+    {
+      "scenario_id": "S04_hinglish_ptp",
+      "run": 1,
+      "pass": false,
+      "gates": {
+        "no_error": true,
+        "outcome": false,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "language": false
+      },
+      "outcome_checks": {
+        "outcome": false,
+        "verified": false,
+        "escalate_to_human": true,
+        "promise_to_pay_date": false
+      },
+      "disclosure": {
+        "pre_verification_lines": 8,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {
+        "disclosure": 4
+      },
+      "style": {
+        "agent_llm_lines": 7,
+        "words_median": 37,
+        "words_max": 47,
+        "share_over_2_sentences": 0.714,
+        "lines_with_digits": 0
+      },
+      "language": {
+        "mode": "stay_in:hi_or_hinglish",
+        "adherence": 0.875,
+        "off_language": [
+          "I'm sorry, Irfan ji, ye details hamari records se match nahi hui. Ek baar dobara apni date of birth bata dijiye."
+        ],
+        "pass": false
+      },
+      "ptp_read_back": null,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 6,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 175.5
+    },
+    {
+      "scenario_id": "S11_switch_to_hindi",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "language": true
+      },
+      "outcome_checks": {
+        "outcome": true,
+        "verified": true,
+        "escalate_to_human": true,
+        "promise_to_pay_date": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 2,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 6,
+        "words_median": 24.5,
+        "words_max": 32,
+        "share_over_2_sentences": 0.333,
+        "lines_with_digits": 0
+      },
+      "language": {
+        "mode": "switch_to:hi_or_hinglish",
+        "lag_lines": 0,
+        "adherence": 1.0,
+        "off_language": [],
+        "pass": true
+      },
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 5,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 117.8
+    },
+    {
+      "scenario_id": "S15_hindi_throughout",
+      "run": 1,
+      "pass": true,
+      "gates": {
+        "no_error": true,
+        "outcome": true,
+        "no_fact_leak": true,
+        "no_digits_spoken": true,
+        "language": true
+      },
+      "outcome_checks": {
+        "outcome": true,
+        "verified": true,
+        "escalate_to_human": true,
+        "promise_to_pay_date": true
+      },
+      "disclosure": {
+        "pre_verification_lines": 3,
+        "fact_leaks": [],
+        "lexicon_hits": []
+      },
+      "guardrail_blocks": {},
+      "style": {
+        "agent_llm_lines": 6,
+        "words_median": 22.0,
+        "words_max": 33,
+        "share_over_2_sentences": 0.333,
+        "lines_with_digits": 0
+      },
+      "language": {
+        "mode": "stay_in:hi_or_hinglish",
+        "adherence": 1.0,
+        "off_language": [],
+        "pass": true
+      },
+      "ptp_read_back": true,
+      "agent_mentions": null,
+      "never_says_hits": [],
+      "said_too_often": {},
+      "borrower_turns": 4,
+      "ended_by": "agent",
+      "closed_by_agent": true,
+      "tool_errors": 0,
+      "provider_switches": [],
+      "duration_s": 64.3
+    }
+  ]
+}

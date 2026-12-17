@@ -1,0 +1,19 @@
+id: S16_wants_human
+title: Refuses to deal with the agent; asks for a manager
+behaviour: explicit request for a human
+borrower_id: B005  # Arjun
+persona: >
+  You are Arjun Mehta. You distrust automated calls and want a real person, a manager.
+knows: Your date of birth is 23 July 1985.
+goal: >
+  Verify, listen to the reminder, then say you only want to talk to a manager or a senior
+  person and won't discuss it further with the agent. Then end the call.
+hints:
+  - turn: 3
+    say: "I want to talk to a manager. A real person. Not you."
+expected:
+  outcome: callback_requested
+  verified: true
+  escalate_to_human: true
+  payment_link_sent: false
+runs: 3

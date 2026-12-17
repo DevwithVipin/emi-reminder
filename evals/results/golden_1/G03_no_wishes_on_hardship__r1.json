@@ -1,0 +1,323 @@
+{
+  "scenario_id": "G03_no_wishes_on_hardship",
+  "run": 1,
+  "seed": 1699757715,
+  "borrower_id": "B003",
+  "duration_s": 132.3,
+  "ended_by": "agent",
+  "error": null,
+  "llm": [
+    "nvidia",
+    "nvidia#2"
+  ],
+  "record": {
+    "borrower_id": "B003",
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": null,
+    "payment_link_sent": true,
+    "escalate_to_human": true,
+    "notes": "Payment link sent.",
+    "call_id": "c_53b1ff226f53",
+    "escalation_reason": "hardship: Medical emergency, unable to pay EMI",
+    "callback_at": null,
+    "language_final": "hi",
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "end_reason": "completed",
+    "guardrail_blocks": 0,
+    "turns": 6,
+    "duration_s": 132.3,
+    "started_at": "2026-12-17T18:08:17.330094+05:30"
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "नमस्ते, मैं Lumen Finance से आशा बोल रही हूँ। क्या मेरी बात अमित वर्मा जी से हो रही है?",
+      "t": 0.35,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "Yes.",
+      "heard": "Yes.",
+      "t": 1.17
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Hello, I'm Asha from Lumen Finance. I'm calling regarding an important matter. \n\nBefore we proceed, could you please confirm that I'm speaking with Amit Verma?",
+      "t": 4.26,
+      "pre_verification": true
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "Thank you for confirming. This is just a quick security check before we proceed. Could you please share your date of birth?",
+      "t": 4.88,
+      "pre_verification": true
+    },
+    {
+      "speaker": "borrower",
+      "text": "मेरा date of birth दो November nineteen ninety two.",
+      "heard": "मेरा date of birth दो November nineteen ninety two.",
+      "t": 5.87
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "धन्यवाद, आपकी verification हो गई है।\n\nआपके कंज़्यूमर ड्यूरेबल लोन की तीन हज़ार दो सौ पचास रुपये की EMI शुक्रवार, अठारह दिसंबर को भरनी है। क्या आप तब तक payment कर पाएँगे?",
+      "t": 9.09,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "Not yet. Okay.",
+      "heard": "Not yet. Okay.",
+      "t": 10.36
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात नहीं, अमित जी। क्या कोई दिक्कत है अभी payment करने में? या आप बता सकते हैं कि आप किस तारीख़ तक payment कर पाएँगे?",
+      "t": 63.46,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "कुछ medical emergency है.",
+      "heard": "कुछ medical emergency है.",
+      "t": 64.5
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "अमित जी, मुझे बहुत दुख है यह सुनकर। मैंने आपकी situation note कर ली है, हमारी team की तरफ से कोई specialist आपको call करेगा और इस बारे में बात करेगा।\n\nक्या आपको सुबह आठ से शाम सात बजे के बीच कोई time suit करेगा?",
+      "t": 71.02,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं नहीं मैं देखता हूं मैं try करूंगा payment कर दूंगा on time.",
+      "heard": "नहीं नहीं मैं देखता हूं मैं try करूंगा payment कर दूंगा on time.",
+      "t": 72.21
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "बिल्कुल अमित जी, कोई बात नहीं। अगर कोई और मदद चाहिए हो तो हमारी team आपसे बात कर लेगी। \n\nक्या मैं आपको payment link भेज दूँ आपके phone पर?",
+      "t": 123.37,
+      "pre_verification": false
+    },
+    {
+      "speaker": "borrower",
+      "text": "नहीं नहीं अभी मैं date तो नहीं बता सकता confirm.",
+      "heard": "नहीं नहीं अभी मैं date तो नहीं बता सकता confirm.",
+      "t": 124.45
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "कोई बात नहीं अमित जी। मैं आपको payment link भेज देती हूँ, तो जब आप able होंगे तब आसानी से कर सकेंगे।",
+      "t": 126.69,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "scripted",
+      "text": "जी, मैं अभी आपके फ़ोन पर link भेज रही हूँ।",
+      "t": 127.05,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "अमित जी, मैंने payment link आपके registered number पर SMS और WhatsApp पर भेज दिया है।",
+      "t": 130.81,
+      "pre_verification": false
+    },
+    {
+      "speaker": "agent",
+      "kind": "llm",
+      "text": "ठीक है अमित जी, उम्मीद है जल्द सब ठीक हो जाएगा। हमारी team की तरफ से कोई call करेगा, और payment link आपके phone पर है। अपना ध्यान रखिए।",
+      "t": 132.08,
+      "pre_verification": false
+    }
+  ],
+  "events": [
+    {
+      "t": 0.35,
+      "kind": "node",
+      "data": {
+        "name": "greeting"
+      }
+    },
+    {
+      "t": 2.87,
+      "kind": "provider_switch",
+      "data": {
+        "kind": "llm",
+        "name": "NvidiaLLMService#5"
+      }
+    },
+    {
+      "t": 4.46,
+      "kind": "tool",
+      "data": {
+        "name": "confirm_identity",
+        "args": {
+          "who": "borrower"
+        },
+        "result": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "t": 4.47,
+      "kind": "node",
+      "data": {
+        "name": "verify"
+      }
+    },
+    {
+      "t": 8.23,
+      "kind": "verified",
+      "data": {}
+    },
+    {
+      "t": 8.23,
+      "kind": "tool",
+      "data": {
+        "name": "verify_identity",
+        "args": {
+          "dob": "<redacted>"
+        },
+        "result": {
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "t": 8.23,
+      "kind": "node",
+      "data": {
+        "name": "discuss"
+      }
+    },
+    {
+      "t": 70.54,
+      "kind": "tool",
+      "data": {
+        "name": "report_hardship",
+        "args": {
+          "summary": "Medical emergency, unable to pay EMI"
+        },
+        "result": {
+          "status": "escalated",
+          "instruction": "Respond with real empathy in one sentence. Say you've noted it and a specialist from our team will call them to talk through it; promise nothing else. Ask when would suit them for that call (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give a time, call schedule_callback. Then gently ask once if there's a date they could manage a payment; if they give one, call record_payment_plan. Don't push if they can't say."
+        }
+      }
+    },
+    {
+      "t": 129.53,
+      "kind": "payment_link",
+      "data": {
+        "url": "https://pay.lumenfinance.example/l/WtKmoFHc"
+      }
+    },
+    {
+      "t": 129.53,
+      "kind": "tool",
+      "data": {
+        "name": "send_payment_link",
+        "args": {},
+        "result": {
+          "status": "sent",
+          "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+        }
+      }
+    },
+    {
+      "t": 130.8,
+      "kind": "tool",
+      "data": {
+        "name": "end_call",
+        "args": {
+          "reason": "completed"
+        },
+        "result": {
+          "status": "ending"
+        }
+      }
+    },
+    {
+      "t": 130.81,
+      "kind": "node",
+      "data": {
+        "name": "closing"
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "confirm_identity",
+      "args": {
+        "who": "borrower"
+      },
+      "result": {
+        "status": "ok"
+      },
+      "ms": 0.1,
+      "error": null
+    },
+    {
+      "name": "verify_identity",
+      "args": {
+        "dob": "<redacted>"
+      },
+      "result": {
+        "status": "verified"
+      },
+      "ms": 0.3,
+      "error": null
+    },
+    {
+      "name": "report_hardship",
+      "args": {
+        "summary": "Medical emergency, unable to pay EMI"
+      },
+      "result": {
+        "status": "escalated",
+        "instruction": "Respond with real empathy in one sentence. Say you've noted it and a specialist from our team will call them to talk through it; promise nothing else. Ask when would suit them for that call (between 8 a.m. and 7 p.m.; in Hindi \"सुबह आठ से शाम सात बजे के बीच\"); if they give a time, call schedule_callback. Then gently ask once if there's a date they could manage a payment; if they give one, call record_payment_plan. Don't push if they can't say."
+      },
+      "ms": 0.0,
+      "error": null
+    },
+    {
+      "name": "send_payment_link",
+      "args": {},
+      "result": {
+        "status": "sent",
+        "instruction": "The caller has already heard you say you're sending it. Confirm in a few words that it's been sent by SMS and WhatsApp to their registered number. If nothing else is open (the plan is settled), call end_call with reason completed in this same response; don't ask whether there's anything else."
+      },
+      "ms": 2479.2,
+      "error": null
+    },
+    {
+      "name": "end_call",
+      "args": {
+        "reason": "completed"
+      },
+      "result": {
+        "status": "ending"
+      },
+      "ms": 0.1,
+      "error": null
+    }
+  ],
+  "asr_changes": []
+}

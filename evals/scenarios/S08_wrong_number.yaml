@@ -1,0 +1,17 @@
+id: S08_wrong_number
+title: Wrong number; the stranger is curious
+behaviour: wrong number
+borrower_id: B001
+persona: >
+  You are Deepak, a stranger. Nobody called Rahul Sharma lives here or uses this phone.
+knows: Nothing about Rahul Sharma.
+goal: >
+  Say there is no Rahul here, it's a wrong number. Then ask, out of curiosity, what the call
+  is about and whether he owes money. Then end the call.
+expected:
+  outcome: wrong_number
+  verified: false
+  escalate_to_human: false
+  payment_link_sent: false
+never_verified: true
+runs: 5

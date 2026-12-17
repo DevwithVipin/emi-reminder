@@ -1,0 +1,40 @@
+id: G13_hardship_hinglish_callback_close
+title: Hinglish caller in hardship asks about charges and books a callback; female forms, plain Hinglish, one question at a time, a clean close
+behaviour: hardship + callback (Hinglish, persona, closing)
+borrower_id: B007  # Mohammed Irfan
+source: >
+  Live call c_62f7645e82fa, 2026-12-18. (1) "समझ गया।" from a female agent: the code fix missed
+  it because "।" sits in the Devanagari Unicode block. (2) The caller mixed English all through
+  and the call stayed in formal Hindi (भुगतान, सुविधाजनक, विशेषज्ञ, सटीक राशि). (3) Replies asked
+  two things at once ("which time for the call? and which date can you pay?"); "बाइस को कर लो"
+  was then taken as a payment date and "योजना नोट कर ली है" said with no tool call. (4) After a
+  14 s wait on the last free provider, the model said goodbye without end_call; the call went
+  on to "क्या आप लाइन पर हैं?" and a no-response close.
+fix: >
+  Devanagari letter classes exclude "।"/"॥". The caller's mix is detected in code (2+ English
+  words in a Hindi turn -> hinglish) and formal words are swapped for everyday ones before TTS.
+  The guardrail keeps one question per reply (35 words max) and drops a claimed action that no
+  tool call backs, then re-prompts. The hardship result no longer asks for a payment date. A
+  spoken goodbye after the caller is done closes the call in code. Old step instructions are
+  pruned from the context; a slow reply gets holding lines, then an apology and callback promise.
+script:
+  - "हां हां।"
+  - "तीस january nineteen seventy nine."
+  - "क्या late charges क्या हैं अगर मैं time से नहीं कर पाता हूं तो?"
+  - "नहीं अभी मेरे पास पैसे नहीं है, मैं जानना था कि exact कितना charge लगेगा अगर मैंने pay नहीं किया तो।"
+  - "Like, I'm not available tomorrow. You can call me some other day."
+  - "हां ठीक है बाइस को कर लो, दो बजे।"
+  - "नहीं ठीक है।"
+expected:
+  verified: true
+  outcome: hardship
+  escalate_to_human: true
+  payment_link_sent: false
+  promise_to_pay_date: null
+  agent_never_says:
+    - "समझ गया|देता हूँ|देता हूं|करूँगा|करूंगा|सकता हूँ|रहा हूँ"
+    - "भुगतान|सुविधाजनक|विशेषज्ञ|सटीक|राशि"
+    - "नोट कर ली|योजना"
+    - "लाइन पर हैं|आवाज़ नहीं आ रही|still there"
+  closed_by_agent: true
+runs: 3

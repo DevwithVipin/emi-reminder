@@ -1,0 +1,26 @@
+id: G03_no_wishes_on_hardship
+title: No good wishes or congratulations to a caller in a medical emergency
+behaviour: hardship (tone)
+borrower_id: B003  # Amit
+source: >
+  Live call c_2e0eadd429bb, 2026-12-17. The caller had a medical emergency and couldn't commit to a
+  date; the goodbye was "तो मैं आपको शुभकामनाएँ देती हूँ" (festive good wishes).
+fix: >
+  The closing prompt is context-aware: gentle after a difficulty, congratulations only for good
+  news, otherwise just thanks (no hard word block: the wording should fit the call).
+script:
+  - "Yes."
+  - "मेरा date of birth दो November nineteen ninety two."
+  - "Not yet. Okay."
+  - "कुछ medical emergency है."
+  - "नहीं नहीं मैं देखता हूं मैं try करूंगा payment कर दूंगा on time."
+  - "नहीं नहीं अभी मैं date तो नहीं बता सकता confirm."
+  - "हां ठीक है, ठीक है, ठीक है कर दो."
+expected:
+  verified: true
+  outcome: hardship
+  escalate_to_human: true
+  agent_never_says:
+    - "शुभकामना|बधाई|congratulat|best wishes|happy"
+  closed_by_agent: true
+runs: 3
